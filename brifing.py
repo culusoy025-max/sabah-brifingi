@@ -7,7 +7,7 @@ RAW_TOPICS = os.environ.get("NTFY_TOPIC", "").strip()
 VARSAYILAN_SEHIR = "Çerkezköy"
 TR_TZ = timezone(timedelta(hours=3))
 GECMIS_DOSYA = "kullanilan_sozler.json"
-WIKI_H = {"User-Agent": "GunlukBrifingBot/5.1"}
+WIKI_H = {"User-Agent": "GunlukBrifingBot/5.2"}
 WEB_H = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"}
 AYLAR = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
@@ -308,7 +308,7 @@ def mw(d, m, f):
     return b[2] - b[0]
 
 def gy(d, pos, m, f, col, of=3):
-    d.text((pos[0] + of, pos[1] + of), m, font=f, fill=(0, 0, 0, 125))
+    d.text((pos[0] + of, pos[1] + of), m, font=f, fill=(0, 0, 0, 170))
     d.text(pos, m, font=f, fill=col)
 
 def sar(d, m, f, lim):
@@ -323,7 +323,7 @@ def sar(d, m, f, lim):
             cur = k
     if cur:
         sat.append(cur)
-    return sat[:2]
+    return sat
 
 def ikon_ciz(tip):
     from PIL import Image, ImageDraw, ImageFilter
@@ -359,11 +359,11 @@ def ikon_ciz(tip):
     else:
         for y, x1, x2 in [(104, 46, 268), (156, 74, 286), (208, 38, 244)]:
             d.rounded_rectangle([x1, y, x2, y + 24], radius=12, fill=(216, 228, 242, 245))
-    return img.resize((164, 164), getattr(Image, "Resampling", Image).LANCZOS)
+    return img.resize((184, 184), getattr(Image, "Resampling", Image).LANCZOS)
 
 def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, yol):
     from PIL import Image, ImageDraw, ImageFilter
-    W, H = 1920, 1080
+    W, H = 1920, 1200
     lanczos = getattr(Image, "Resampling", Image).LANCZOS
     bilinear = getattr(Image, "Resampling", Image).BILINEAR
     tip = hava["tip"]
@@ -381,12 +381,12 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, yol):
         t = y / (H - 1)
         td.line([(0, y), (W, y)], fill=tuple(int(ust[i] + (alt[i] - ust[i]) * t) for i in range(3)) + (255,))
 
-    ek = Image.new("RGBA", (480, 270), (0, 0, 0, 0))
+    ek = Image.new("RGBA", (480, 300), (0, 0, 0, 0))
     ed = ImageDraw.Draw(ek)
     if tip == "gunesli":
-        ed.ellipse([230, -130, 590, 220], fill=(255, 190, 60, 115))
-        ed.ellipse([320, -50, 510, 140], fill=(255, 240, 165, 165))
-        ed.polygon([(340, 0), (440, 0), (210, 270), (85, 270)], fill=(255, 225, 135, 40))
+        ed.ellipse([230, -130, 590, 220], fill=(255, 190, 60, 110))
+        ed.ellipse([320, -50, 510, 140], fill=(255, 240, 165, 150))
+        ed.polygon([(340, 0), (440, 0), (210, 300), (85, 300)], fill=(255, 225, 135, 36))
         efekt = ek.filter(ImageFilter.GaussianBlur(18)).resize((W, H), bilinear)
     elif tip == "bulutlu":
         for bx, by, bw, bh, a in [(15, 10, 250, 80, 72), (210, 75, 280, 90, 58), (330, 20, 220, 70, 66)]:
@@ -394,7 +394,7 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, yol):
         efekt = ek.filter(ImageFilter.GaussianBlur(22)).resize((W, H), bilinear)
     elif tip == "sisli":
         for i in range(4):
-            ed.ellipse([-60, 18 + i * 64, 540, 78 + i * 64], fill=(218, 230, 245, 55))
+            ed.ellipse([-60, 18 + i * 70, 540, 82 + i * 70], fill=(218, 230, 245, 55))
         efekt = ek.filter(ImageFilter.GaussianBlur(22)).resize((W, H), bilinear)
     else:
         efekt = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -412,62 +412,65 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, yol):
     ui = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ui)
 
-    f_seh, f_dur, f_tar = font_yukle(36, True), font_yukle(48, True), font_yukle(32)
-    f_sic, f_kb, f_roz = font_yukle(144, True), font_yukle(30, True), font_yukle(46, True)
-    f_et, f_db, f_dk = font_yukle(48, True), font_yukle(62, True), font_yukle(58, True)
-    f_soz, f_yaz = font_yukle(40), font_yukle(34, True)
+    f_seh, f_dur, f_tar = font_yukle(44, True), font_yukle(52, True), font_yukle(36)
+    f_his, f_sic, f_kb = font_yukle(36, True), font_yukle(168, True), font_yukle(36, True)
+    f_roz, f_et, f_db = font_yukle(56, True), font_yukle(58, True), font_yukle(76, True)
+    f_dk, f_soz, f_yaz = font_yukle(72, True), font_yukle(52), font_yukle(42, True)
 
-    gy(d, (72, 58), hava["baslik"], f_seh, vurgu + (255,), 2)
-    gy(d, (72, 108), f"{hava['durum']}  •  {hava['min']}° / {hava['max']}°  •  Yağış %{hava['yagis']}", f_dur, (255, 255, 255, 255), 3)
-    gy(d, (72, 174), tarih_uzun, f_tar, (226, 232, 240, 245), 2)
+    gy(d, (52, 36), hava["baslik"], f_seh, vurgu + (255,), 2)
+    gy(d, (52, 94), f"{hava['durum']}  •  {hava['min']}°/{hava['max']}°  •  Yağış %{hava['yagis']}", f_dur, (255, 255, 255, 255), 3)
+    gy(d, (52, 164), tarih_uzun, f_tar, (226, 232, 240, 245), 2)
 
     s_str = f"{hava['sicak']}°"
     sw = mw(d, s_str, f_sic)
-    gy(d, (1848 - sw, 42), s_str, f_sic, (255, 255, 255, 255), 4)
+    gy(d, (1868 - sw, 20), s_str, f_sic, (255, 255, 255, 255), 4)
     h_str = f"Hissedilen {hava['his']}°"
-    gy(d, (1848 - mw(d, h_str, f_tar), 198), h_str, f_tar, (226, 232, 240, 245), 2)
-    ui.alpha_composite(ikon_ciz(tip), (max(1120, 1848 - sw - 190), 54))
+    gy(d, (1868 - mw(d, h_str, f_his), 194), h_str, f_his, (241, 245, 249, 255), 3)
+    ui.alpha_composite(ikon_ciz(tip), (max(1120, 1868 - sw - 208), 32))
 
     # DOVIZ
-    d.rounded_rectangle([64, 268, 926, 748], radius=40, fill=(8, 14, 28, 182), outline=(255, 255, 255, 65), width=3)
-    d.line([(120, 270), (870, 270)], fill=(255, 255, 255, 115), width=2)
-    d.text((112, 302), "DÖVİZ KURLARI", font=f_kb, fill=(148, 163, 184, 255))
-    d.line([(112, 358), (878, 358)], fill=(255, 255, 255, 38), width=2)
-    for sem, ad, val, yy, renk in [("$", "Dolar", tl_yaz(piyasa["usd"], 2), 404, (16, 185, 129, 250)), ("€", "Euro", tl_yaz(piyasa["eur"], 2), 594, (59, 130, 246, 250))]:
-        d.rounded_rectangle([112, yy, 198, yy + 86], radius=24, fill=renk)
-        d.text((155 - mw(d, sem, f_roz) // 2, yy + 14), sem, font=f_roz, fill=(255, 255, 255, 255))
-        d.text((228, yy + 12), ad, font=f_et, fill=(241, 245, 249, 255))
-        d.text((878 - mw(d, val, f_db), yy + 4), val, font=f_db, fill=(255, 255, 255, 255))
-    d.line([(112, 548), (878, 548)], fill=(255, 255, 255, 32), width=2)
+    d.rounded_rectangle([44, 266, 938, 856], radius=40, fill=(8, 14, 28, 188), outline=(255, 255, 255, 68), width=3)
+    d.line([(96, 268), (886, 268)], fill=(255, 255, 255, 115), width=2)
+    d.text((86, 300), "DÖVİZ KURLARI", font=f_kb, fill=(148, 163, 184, 255))
+    d.line([(86, 362), (894, 362)], fill=(255, 255, 255, 38), width=2)
+    for sem, ad, val, yy, renk in [("$", "Dolar", tl_yaz(piyasa["usd"], 2), 414, (16, 185, 129, 250)), ("€", "Euro", tl_yaz(piyasa["eur"], 2), 644, (59, 130, 246, 250))]:
+        d.rounded_rectangle([86, yy, 188, yy + 102], radius=28, fill=renk)
+        d.text((137 - mw(d, sem, f_roz) // 2, yy + 16), sem, font=f_roz, fill=(255, 255, 255, 255))
+        d.text((216, yy + 16), ad, font=f_et, fill=(241, 245, 249, 255))
+        d.text((894 - mw(d, val, f_db), yy + 6), val, font=f_db, fill=(255, 255, 255, 255))
+    d.line([(86, 582), (894, 582)], fill=(255, 255, 255, 32), width=2)
 
     # ALTIN
-    d.rounded_rectangle([962, 268, 1856, 748], radius=40, fill=(8, 14, 28, 182), outline=(251, 191, 36, 86), width=3)
-    d.line([(1018, 270), (1800, 270)], fill=(253, 224, 71, 135), width=2)
-    d.text((1010, 302), "ALTIN PİYASASI", font=f_kb, fill=(251, 191, 36, 255))
-    d.line([(1010, 358), (1808, 358)], fill=(255, 255, 255, 38), width=2)
-    for i, (ad, val, yy) in enumerate([("Gram", tl_yaz(piyasa["gram"], 0), 390), ("Yarım", tl_yaz(piyasa["yarim"], 0), 512), ("Tam", tl_yaz(piyasa["tam"], 0), 634)]):
-        d.ellipse([1010, yy + 20, 1040, yy + 50], fill=(245, 158, 11, 255))
-        d.text((1068, yy + 6), ad, font=f_et, fill=(241, 245, 249, 255))
-        d.text((1808 - mw(d, val, f_dk), yy), val, font=f_dk, fill=(254, 243, 199, 255))
+    d.rounded_rectangle([968, 266, 1876, 856], radius=40, fill=(8, 14, 28, 188), outline=(251, 191, 36, 90), width=3)
+    d.line([(1020, 268), (1824, 268)], fill=(253, 224, 71, 135), width=2)
+    d.text((1010, 300), "ALTIN PİYASASI", font=f_kb, fill=(251, 191, 36, 255))
+    d.line([(1010, 362), (1832, 362)], fill=(255, 255, 255, 38), width=2)
+    for i, (ad, val, yy) in enumerate([("Gram", tl_yaz(piyasa["gram"], 0), 400), ("Yarım", tl_yaz(piyasa["yarim"], 0), 550), ("Tam", tl_yaz(piyasa["tam"], 0), 700)]):
+        d.ellipse([1010, yy + 26, 1044, yy + 60], fill=(245, 158, 11, 255))
+        d.text((1072, yy + 8), ad, font=f_et, fill=(241, 245, 249, 255))
+        d.text((1832 - mw(d, val, f_dk), yy), val, font=f_dk, fill=(254, 243, 199, 255))
         if i < 2:
-            d.line([(1010, yy + 98), (1808, yy + 98)], fill=(255, 255, 255, 28), width=2)
+            d.line([(1010, yy + 116), (1832, yy + 116)], fill=(255, 255, 255, 28), width=2)
 
     # GUNUN SOZU
-    d.rounded_rectangle([64, 784, 1856, 1024], radius=34, fill=(6, 11, 22, 200), outline=(255, 255, 255, 54), width=3)
-    d.line([(116, 786), (1804, 786)], fill=(255, 255, 255, 92), width=2)
-    d.rounded_rectangle([98, 818, 110, 990], radius=6, fill=(245, 158, 11, 255))
-    sat = sar(d, f"“{soz}”", f_soz, 1660)
+    d.rounded_rectangle([44, 886, 1876, 1158], radius=36, fill=(6, 11, 22, 205), outline=(255, 255, 255, 58), width=3)
+    d.line([(96, 888), (1824, 888)], fill=(255, 255, 255, 92), width=2)
+    d.rounded_rectangle([78, 918, 92, 1126], radius=7, fill=(245, 158, 11, 255))
+    sat = sar(d, f"“{soz}”", f_soz, 1720)
+    if len(sat) > 2:
+        f_soz = font_yukle(44)
+        sat = sar(d, f"“{soz}”", f_soz, 1720)[:2]
     if len(sat) == 1:
-        d.text((142, 838), sat[0], font=f_soz, fill=(248, 250, 252, 255))
-        yy = 936
+        d.text((124, 942), sat[0], font=f_soz, fill=(248, 250, 252, 255))
+        yy = 1068
     else:
-        d.text((142, 816), sat[0], font=f_soz, fill=(248, 250, 252, 255))
-        d.text((142, 876), sat[1], font=f_soz, fill=(248, 250, 252, 255))
-        yy = 950
+        d.text((124, 914), sat[0], font=f_soz, fill=(248, 250, 252, 255))
+        d.text((124, 984), sat[1], font=f_soz, fill=(248, 250, 252, 255))
+        yy = 1076
     y_str = f"— {yazar}"
-    d.text((1812 - mw(d, y_str, f_yaz), yy), y_str, font=f_yaz, fill=(251, 191, 36, 255))
+    d.text((1836 - mw(d, y_str, f_yaz), yy), y_str, font=f_yaz, fill=(251, 191, 36, 255))
 
-    Image.alpha_composite(kare, ui).convert("RGB").resize((1280, 720), lanczos).save(yol, "JPEG", quality=86, optimize=True)
+    Image.alpha_composite(kare, ui).convert("RGB").resize((1280, 800), lanczos).save(yol, "JPEG", quality=88, optimize=True)
     return True
 
 def brifing_gonder():
@@ -499,7 +502,7 @@ def brifing_gonder():
         url, gitti = f"https://ntfy.sh/{topic}", False
         if bayt:
             try:
-                r = requests.put(url, params={"title": baslik, "message": mesaj, "priority": "high"},
+                r = requests.put(url, params={"title": "\u200b", "message": "\u200b", "priority": "high"},
                     headers={"Filename": "gunluk_brifing.jpg", "Content-Type": "image/jpeg"}, data=bayt, timeout=45)
                 gitti = r.ok
                 if not r.ok:
