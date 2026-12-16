@@ -1,7 +1,6 @@
 import os
 import re
 import glob
-import html
 import json
 import math
 import random
@@ -10,13 +9,12 @@ import requests
 from bs4 import BeautifulSoup
 
 # --- AYARLAR ---
-BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-RAW_CHAT_IDS = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+RAW_TOPICS = os.environ.get("NTFY_TOPIC", "").strip()
 VARSAYILAN_SEHIR = "Çerkezköy"
 TR_TZ = timezone(timedelta(hours=3))
 GECMIS_DOSYA = "kullanilan_sozler.json"
 
-WIKI_HEADERS = {"User-Agent": "GunlukBrifingBot/4.0 (Personal Daily Briefing)"}
+WIKI_HEADERS = {"User-Agent": "GunlukBrifingBot/5.0 (Personal Daily Briefing)"}
 WEB_HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"}
 
 AYLAR = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
@@ -86,17 +84,20 @@ def vakit_basligi(saat):
 
 def alicilari_coz():
     sonuc = []
-    for parca in RAW_CHAT_IDS.split(","):
+    for parca in RAW_TOPICS.split(","):
         p = parca.strip()
         if not p:
             continue
+        p = re.sub(r"^https?://[^/]+/", "", p).strip("/")
+        if p.startswith("ntfy.sh/"):
+            p = p[len("ntfy.sh/"):].strip("/")
         if ":" in p:
-            cid, sehir = p.split(":", 1)
-            cid, sehir = cid.strip(), sehir.strip() or VARSAYILAN_SEHIR
+            topic, sehir = p.split(":", 1)
+            topic, sehir = topic.strip(), sehir.strip() or VARSAYILAN_SEHIR
         else:
-            cid, sehir = p, VARSAYILAN_SEHIR
-        if cid:
-            sonuc.append((cid, sehir))
+            topic, sehir = p, VARSAYILAN_SEHIR
+        if topic:
+            sonuc.append((topic, sehir))
     return sonuc
 
 def tl_yaz(deger, ondalik=2):
@@ -445,7 +446,7 @@ def piyasa_getir():
 
     return {"usd": usd, "eur": eur, "gram": gram, "yarim": yarim, "tam": tam}
 
-# --- ULTRA KESKİN HD KART (BİLDİRİMDE GÖRÜNEN PNG) ---
+# --- ULTRA KESKİN HD KART (BİLDİRİM PANELİ İÇİN HIZLI JPG) ---
 def font_bul(kalin=False):
     tum = glob.glob("/usr/share/fonts/**/*.ttf", recursive=True)
     hedefler = (
@@ -548,7 +549,7 @@ def vektor_ikon_ciz(tip):
     lanczos = getattr(Image, "Resampling", Image).LANCZOS
     return img.resize((164, 164), lanczos)
 
-def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, png_yol):
+def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, jpg_yol):
     from PIL import Image, ImageDraw, ImageFilter
     W, H = 1920, 1080
     lanczos = getattr(Image, "Resampling", Image).LANCZOS
@@ -564,7 +565,6 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, png_yol):
     }
     ust, alt, vurgu = paletler.get(tip, paletler["bulutlu"])
 
-    # 1) Canli gradyan arka plan
     taban = Image.new("RGBA", (W, H))
     td = ImageDraw.Draw(taban)
     for y in range(H):
@@ -577,7 +577,6 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, png_yol):
         )
         td.line([(0, y), (W, y)], fill=c)
 
-    # 2) Atmosferik isik ve hava katmani
     BW, BH = 480, 270
     efekt_k = Image.new("RGBA", (BW, BH), (0, 0, 0, 0))
     ed = ImageDraw.Draw(efekt_k)
@@ -614,7 +613,6 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, png_yol):
 
     kare = Image.alpha_composite(taban, efekt)
 
-    # 3) Buzlu Cam UI katmani
     ui = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ui)
 
@@ -631,13 +629,11 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, png_yol):
     f_soz = font_yukle(40, kalin=False)
     f_yazar = font_yukle(34, kalin=True)
 
-    # Ust baslik sol
     golgeli_yazi(d, (72, 58), hava["baslik"], f_sehir, vurgu + (255,), 2)
     ozet_satir = f"{hava['durum']}  •  {hava['en_az']}° / {hava['en_cok']}°  •  Yağış %{hava['yagis']}"
     golgeli_yazi(d, (72, 108), ozet_satir, f_durum, (255, 255, 255, 255), 3)
     golgeli_yazi(d, (72, 174), tarih_uzun, f_tarih, (226, 232, 240, 245), 2)
 
-    # Ust baslik sag
     sicak_str = f"{hava['sicak']}°"
     sw = metin_genislik(d, sicak_str, f_sicak)
     golgeli_yazi(d, (1848 - sw, 42), sicak_str, f_sicak, (255, 255, 255, 255), 4)
@@ -649,7 +645,7 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, png_yol):
     ikon_x = max(1120, 1848 - sw - 190)
     ui.alpha_composite(ikon_img, (ikon_x, 54))
 
-    # Orta Kart 1: DOVIZ KURLARI
+    # DOVIZ KURLARI
     d.rounded_rectangle([64, 268, 926, 748], radius=40, fill=(8, 14, 28, 182), outline=(255, 255, 255, 65), width=3)
     d.line([(120, 270), (870, 270)], fill=(255, 255, 255, 115), width=2)
     d.text((112, 302), "DÖVİZ KURLARI", font=f_kart_baslik, fill=(148, 163, 184, 255))
@@ -673,7 +669,7 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, png_yol):
     ew = metin_genislik(d, eur_s, f_deger_b)
     d.text((878 - ew, 598), eur_s, font=f_deger_b, fill=(255, 255, 255, 255))
 
-    # Orta Kart 2: ALTIN PIYASASI
+    # ALTIN PIYASASI
     d.rounded_rectangle([962, 268, 1856, 748], radius=40, fill=(8, 14, 28, 182), outline=(251, 191, 36, 86), width=3)
     d.line([(1018, 270), (1800, 270)], fill=(253, 224, 71, 135), width=2)
     d.text((1010, 302), "ALTIN PİYASASI", font=f_kart_baslik, fill=(251, 191, 36, 255))
@@ -692,7 +688,7 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, png_yol):
         if idx < 2:
             d.line([(1010, yy + 98), (1808, yy + 98)], fill=(255, 255, 255, 28), width=2)
 
-    # Alt Bar: GUNUN SOZU
+    # GUNUN SOZU
     d.rounded_rectangle([64, 784, 1856, 1024], radius=34, fill=(6, 11, 22, 200), outline=(255, 255, 255, 54), width=3)
     d.line([(116, 786), (1804, 786)], fill=(255, 255, 255, 92), width=2)
     d.rounded_rectangle([98, 818, 110, 990], radius=6, fill=(245, 158, 11, 255))
@@ -710,96 +706,77 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, png_yol):
     yw = metin_genislik(d, yazar_str, f_yazar)
     d.text((1812 - yw, yazar_y), yazar_str, font=f_yazar, fill=(251, 191, 36, 255))
 
-    # 1920x1080 cizilip Telegram'in bozmadigi 1280x720 netlige kayipsiz indirilir
     son = Image.alpha_composite(kare, ui).convert("RGB").resize((1280, 720), lanczos)
-    son.save(png_yol, "PNG", optimize=True)
+    son.save(jpg_yol, "JPEG", quality=88, optimize=True)
     return True
 
-# --- TELEGRAM GÖNDERİMİ (BİLDİRİMDE GÖRÜNEN HD FOTOĞRAF) ---
+# --- NTFY GÖNDERİMİ (BİLDİRİMDE TAM BOY HD KART) ---
 def brifing_gonder():
     alicilar = alicilari_coz()
-    if not BOT_TOKEN or not alicilar:
-        raise RuntimeError("TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID eksik! GitHub Secrets ayarlarini kontrol et.")
+    if not alicilar:
+        raise RuntimeError("NTFY_TOPIC eksik! GitHub Secrets altina NTFY_TOPIC eklediginden emin ol.")
 
     simdi = datetime.now(TR_TZ)
-    tarih_kisa = simdi.strftime("%d.%m.%Y")
     saat_kisa = simdi.strftime("%H:%M")
     tarih_uzun = f"{simdi.day} {AYLAR[simdi.month]} {simdi.year}, {GUNLER[simdi.weekday()]}  •  {saat_kisa}"
     baslik_turu = vakit_basligi(simdi.hour)
 
     piyasa = piyasa_getir()
     soz, yazar = gunun_sozunu_sec()
-    soz_html = html.escape(soz)
-    yazar_html = html.escape(yazar)
 
     sehir_onbellek = {}
     basarili = 0
 
-    for idx, (cid, sehir) in enumerate(alicilar):
+    for idx, (topic, sehir) in enumerate(alicilar):
         sehir_anahtar = tr_lower(sehir)
         if sehir_anahtar not in sehir_onbellek:
             hava = hava_durumu_getir(sehir)
-            png_yol = f"brifing_kart_{idx}.png"
+            jpg_yol = f"brifing_kart_{idx}.jpg"
             img_bayt = None
             try:
-                if kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, png_yol) and os.path.exists(png_yol):
-                    with open(png_yol, "rb") as f:
+                if kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, jpg_yol) and os.path.exists(jpg_yol):
+                    with open(jpg_yol, "rb") as f:
                         img_bayt = f.read()
             except Exception as e:
                 print(f"Kart olusturma hatasi ({sehir}): {e}")
             sehir_onbellek[sehir_anahtar] = (hava, img_bayt)
 
         hava, img_bayt = sehir_onbellek[sehir_anahtar]
-        ozet = (
-            f"{hava['ikon']} <b>{baslik_turu} • {tarih_kisa}</b>\n"
-            f"📍 {html.escape(hava['kisa_ad'])}: <b>{hava['sicak']}°C</b> ({html.escape(hava['durum'])}) | {hava['en_az']}°/{hava['en_cok']}°\n"
-            f"💵 Dolar: <b>{tl_yaz(piyasa['usd'], 2)}</b>  •  💶 Euro: <b>{tl_yaz(piyasa['eur'], 2)}</b>\n"
-            f"🪙 Gram: <b>{tl_yaz(piyasa['gram'], 0)}</b>  •  Yarım: <b>{tl_yaz(piyasa['yarim'], 0)}</b>  •  Tam: <b>{tl_yaz(piyasa['tam'], 0)}</b>\n\n"
-            f"<i>“{soz_html}”</i>\n— <b>{yazar_html}</b>"
+        baslik = f"{hava['ikon']} {baslik_turu} • {hava['kisa_ad']} {hava['sicak']}°C"
+        kisa_mesaj = (
+            f"Dolar {tl_yaz(piyasa['usd'], 2)} • Euro {tl_yaz(piyasa['eur'], 2)} • Gram {tl_yaz(piyasa['gram'], 0)}\n"
+            f"“{soz}” — {yazar}"
         )
 
         gonderildi = False
+        url = f"https://ntfy.sh/{topic}"
+
         if img_bayt:
             try:
-                r = requests.post(
-                    f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto",
-                    data={
-                        "chat_id": cid,
-                        "caption": ozet,
-                        "parse_mode": "HTML",
-                        "disable_notification": "false",
+                r = requests.put(
+                    url,
+                    params={
+                        "title": baslik,
+                        "message": kisa_mesaj,
+                        "priority": "high",
                     },
-                    files={"photo": ("gunluk_brifing.png", img_bayt, "image/png")},
+                    headers={
+                        "Filename": "gunluk_brifing.jpg",
+                        "Content-Type": "image/jpeg",
+                    },
+                    data=img_bayt,
                     timeout=45,
                 )
-                if r.ok and r.json().get("ok"):
+                if r.ok:
                     gonderildi = True
                 else:
-                    print(f"Telegram PNG hatasi ({cid}): {r.text}")
+                    print(f"ntfy gorsel hatasi ({topic}): {r.status_code} {r.text}")
             except Exception as e:
-                print(f"PNG gonderim hatasi ({cid}): {e}")
+                print(f"ntfy gorsel baglanti hatasi ({topic}): {e}")
 
         if not gonderildi:
             try:
                 r = requests.post(
-                    f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-                    data={"chat_id": cid, "text": ozet, "parse_mode": "HTML", "disable_notification": "false"},
-                    timeout=15,
-                )
-                if r.ok and r.json().get("ok"):
-                    gonderildi = True
-                else:
-                    print(f"Telegram metin hatasi ({cid}): {r.text}")
-            except Exception as e:
-                print(f"Metin gonderim hatasi ({cid}): {e}")
-
-        if gonderildi:
-            basarili += 1
-
-    if basarili == 0:
-        raise RuntimeError("Hicbir aliciya Telegram mesaji gonderilemedi!")
-
-    print(f"[{saat_kisa}] {baslik_turu} (HD PNG) {basarili}/{len(alicilar)} kisiye gonderildi.")
-
-if __name__ == "__main__":
-    brifing_gonder()
+                    url,
+                    params={"title": baslik, "priority": "high"},
+                    data=kisa_
