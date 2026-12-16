@@ -1,6 +1,7 @@
 import os
 import re
 import glob
+import html
 import json
 import math
 import random
@@ -10,13 +11,12 @@ from bs4 import BeautifulSoup
 
 # --- AYARLAR ---
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-CHAT_IDS = [c.strip() for c in os.environ.get("TELEGRAM_CHAT_ID", "").split(",") if c.strip()]
-SEHIR_BASLIK = "TEKİRDAĞ • ÇERKEZKÖY"
-LAT, LON = 41.2856, 28.0003
+RAW_CHAT_IDS = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+VARSAYILAN_SEHIR = "Çerkezköy"
 TR_TZ = timezone(timedelta(hours=3))
 GECMIS_DOSYA = "kullanilan_sozler.json"
 
-WIKI_HEADERS = {"User-Agent": "SabahBrifingiBot/1.0 (Personal Daily Briefing)"}
+WIKI_HEADERS = {"User-Agent": "GunlukBrifingBot/2.0 (Personal Daily Briefing)"}
 WEB_HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"}
 
 AYLAR = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
@@ -71,6 +71,34 @@ YEDEK_SOZLER = [
 ]
 
 # --- YARDIMCILAR ---
+def tr_upper(metin):
+    return metin.replace("i", "İ").replace("ı", "I").upper()
+
+def tr_lower(metin):
+    return metin.replace("İ", "i").replace("I", "ı").lower()
+
+def vakit_basligi(saat):
+    if 5 <= saat < 12:
+        return "Sabah Brifingi"
+    if 12 <= saat < 17:
+        return "Öğle Brifingi"
+    return "Akşam Brifingi"
+
+def alicilari_coz():
+    sonuc = []
+    for parca in RAW_CHAT_IDS.split(","):
+        p = parca.strip()
+        if not p:
+            continue
+        if ":" in p:
+            cid, sehir = p.split(":", 1)
+            cid, sehir = cid.strip(), sehir.strip() or VARSAYILAN_SEHIR
+        else:
+            cid, sehir = p, VARSAYILAN_SEHIR
+        if cid:
+            sonuc.append((cid, sehir))
+    return sonuc
+
 def tl_yaz(deger, ondalik=2):
     if deger is None:
         return "—"
@@ -89,7 +117,7 @@ def sayi_coz(metin):
     return float(s)
 
 def soz_anahtari(metin):
-    return re.sub(r"[^a-zçğıöşü0-9]", "", metin.lower())
+    return re.sub(r"[^a-zçğıöşü0-9]", "", tr_lower(metin))
 
 def gecmis_yukle():
     if os.path.exists(GECMIS_DOSYA):
@@ -117,7 +145,7 @@ def soz_gecerli_mi(soz, yazar):
         return False
     if not (3 <= len(yazar) <= 36):
         return False
-    if any(k in soz.lower() for k in ("http", "www.", "isbn", "vikisöz", "sayfa", "bölüm", "kaynak")):
+    if any(k in tr_lower(soz) for k in ("http", "www.", "isbn", "vikisöz", "sayfa", "bölüm", "kaynak", "yönetmen", "oyuncu")):
         return False
     if any(c in soz for c in ("{", "}", "[", "]", "|", "=")):
         return False
@@ -125,43 +153,71 @@ def soz_gecerli_mi(soz, yazar):
         return False
     return True
 
-# --- SÖZ KAYNAKLARI ---
+def vikisoz_sayfadan_cek(sayfa_adi):
+    adaylar = []
+    try:
+        r = requests.get(
+            "https://tr.wikiquote.org/w/api.php",
+            params={"action": "parse", "page": sayfa_adi, "prop": "text", "redirects": 1, "format": "json"},
+            headers=WIKI_HEADERS,
+            timeout=12,
+        ).json()
+        html_icerik = r.get("parse", {}).get("text", {}).get("*", "")
+        if not html_icerik:
+            return []
+        soup = BeautifulSoup(html_icerik, "html.parser")
+        kok = soup.find("div", class_="mw-parser-output") or soup
+        gorunen_ad = "Mevlânâ" if "Mevlânâ" in sayfa_adi else ("Seneca" if "Seneca" in sayfa_adi else sayfa_adi)
+
+        for elem in kok.children:
+            if not getattr(elem, "name", None):
+                continue
+            if elem.name in ("h2", "h3") or (elem.name == "div" and "mw-heading" in (elem.get("class") or [])):
+                baslik_txt = tr_lower(elem.get_text(" ", strip=True))
+                if any(yasak in baslik_txt for yasak in ("hakkında", "kaynak", "dış bağlantı", "ayrıca bakınız", "notlar", "eserleri")):
+                    break
+            if elem.name == "ul":
+                for li in elem.find_all("li", recursive=False):
+                    for alt in li.find_all(["ul", "dl", "sup", "style", "script"]):
+                        alt.decompose()
+                    metin = soz_temizle(li.get_text(" ", strip=True))
+                    if soz_gecerli_mi(metin, gorunen_ad):
+                        adaylar.append((metin, gorunen_ad))
+    except Exception:
+        pass
+    return adaylar
+
+# --- SÖZ KAYNAKLARI (SINIRSIZ HAVUZ) ---
+def vikisoz_rastgele_arsiv_cek():
+    adaylar = []
+    try:
+        r = requests.get(
+            "https://tr.wikiquote.org/w/api.php",
+            params={"action": "query", "list": "random", "rnnamespace": 0, "rnlimit": 12, "format": "json"},
+            headers=WIKI_HEADERS,
+            timeout=12,
+        ).json()
+        sayfalar = r.get("query", {}).get("random", [])
+        for s in sayfalar:
+            baslik = s.get("title", "").strip()
+            if not baslik or any(c in baslik for c in ("(", ")", ":", "/")) or len(baslik) > 34:
+                continue
+            if any(k in tr_lower(baslik) for k in ("listesi", "atasöz", "deyim", "dizi", "film", "bölüm")):
+                continue
+            bulunan = vikisoz_sayfadan_cek(baslik)
+            adaylar.extend(bulunan)
+            if len(adaylar) >= 12:
+                break
+    except Exception:
+        pass
+    return adaylar
+
 def vikisoz_yazar_cek():
     adaylar = []
-    secilenler = random.sample(VIKISOZ_YAZARLAR, min(6, len(VIKISOZ_YAZARLAR)))
-    for yazar in secilenler:
-        try:
-            r = requests.get(
-                "https://tr.wikiquote.org/w/api.php",
-                params={"action": "parse", "page": yazar, "prop": "text", "redirects": 1, "format": "json"},
-                headers=WIKI_HEADERS,
-                timeout=12,
-            ).json()
-            html = r.get("parse", {}).get("text", {}).get("*", "")
-            if not html:
-                continue
-            soup = BeautifulSoup(html, "html.parser")
-            kok = soup.find("div", class_="mw-parser-output") or soup
-            gorunen_ad = "Mevlânâ" if "Mevlânâ" in yazar else ("Seneca" if "Seneca" in yazar else yazar)
-
-            for elem in kok.children:
-                if not getattr(elem, "name", None):
-                    continue
-                if elem.name in ("h2", "h3") or (elem.name == "div" and "mw-heading" in (elem.get("class") or [])):
-                    baslik_txt = elem.get_text(" ", strip=True).lower()
-                    if any(yasak in baslik_txt for yasak in ("hakkında", "kaynak", "dış bağlantı", "ayrıca bakınız", "notlar", "eserleri")):
-                        break
-                if elem.name == "ul":
-                    for li in elem.find_all("li", recursive=False):
-                        for alt in li.find_all(["ul", "dl", "sup", "style", "script"]):
-                            alt.decompose()
-                        metin = soz_temizle(li.get_text(" ", strip=True))
-                        if soz_gecerli_mi(metin, gorunen_ad):
-                            adaylar.append((metin, gorunen_ad))
-            if len(adaylar) >= 15:
-                break
-        except Exception:
-            continue
+    for yazar in random.sample(VIKISOZ_YAZARLAR, min(6, len(VIKISOZ_YAZARLAR))):
+        adaylar.extend(vikisoz_sayfadan_cek(yazar))
+        if len(adaylar) >= 15:
+            break
     return adaylar
 
 def vikisoz_gunun_sozu_cek():
@@ -169,7 +225,7 @@ def vikisoz_gunun_sozu_cek():
     aylar_tr = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
                 "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
     for _ in range(3):
-        sayfa = f"Vikisöz:Günün_sözü/Arşiv/{random.choice(aylar_tr)}_{random.choice([2022, 2023, 2024, 2025])}"
+        sayfa = f"Vikisöz:Günün_sözü/Arşiv/{random.choice(aylar_tr)}_{random.choice([2021, 2022, 2023, 2024, 2025])}"
         try:
             r = requests.get(
                 "https://tr.wikiquote.org/w/api.php",
@@ -177,10 +233,10 @@ def vikisoz_gunun_sozu_cek():
                 headers=WIKI_HEADERS,
                 timeout=12,
             ).json()
-            html = r.get("parse", {}).get("text", {}).get("*", "")
-            if not html:
+            html_icerik = r.get("parse", {}).get("text", {}).get("*", "")
+            if not html_icerik:
                 continue
-            soup = BeautifulSoup(html, "html.parser")
+            soup = BeautifulSoup(html_icerik, "html.parser")
             for tbl in soup.find_all("table"):
                 metin = re.sub(r"\s+", " ", tbl.get_text(" ", strip=True))
                 m = re.search(r"[“\"]([^“”\"„]{34,108})[”\"„]\s*[—–\-]+\s*([A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü\.\'\-\s]{2,34})", metin)
@@ -222,7 +278,12 @@ def gunun_sozunu_sec():
     gecmis = gecmis_yukle()
     gecmis_set = set(gecmis)
 
-    kaynaklar = [vikisoz_yazar_cek, vikisoz_gunun_sozu_cek, neguzelsozler_cek]
+    kaynaklar = [
+        vikisoz_rastgele_arsiv_cek,
+        vikisoz_yazar_cek,
+        vikisoz_gunun_sozu_cek,
+        neguzelsozler_cek,
+    ]
     random.shuffle(kaynaklar)
 
     for kaynak in kaynaklar:
@@ -248,10 +309,37 @@ def gunun_sozunu_sec():
             gecmis_kaydet(gecmis)
             return soz, yazar
 
+    gecmis_kaydet(gecmis)
     return random.choice(YEDEK_SOZLER)
 
-# --- HAVA VE PİYASA ---
-def hava_durumu_getir():
+# --- KONUM, HAVA VE PİYASA ---
+def sehir_koordinat_bul(sehir_adi):
+    temiz = tr_lower(sehir_adi.strip())
+    if temiz in ("çerkezköy", "cerkezkoy", "tekirdağ çerkezköy", "tekirdag cerkezkoy"):
+        return 41.2856, 28.0003, "TEKİRDAĞ • ÇERKEZKÖY", "Çerkezköy"
+    try:
+        r = requests.get(
+            "https://geocoding-api.open-meteo.com/v1/search",
+            params={"name": sehir_adi, "count": 5, "language": "tr", "format": "json"},
+            timeout=10,
+        ).json()
+        sonuclar = r.get("results") or []
+        tr_eslesme = [x for x in sonuclar if x.get("country_code") == "TR"]
+        sec = tr_eslesme[0] if tr_eslesme else (sonuclar[0] if sonuclar else None)
+        if sec:
+            ad = sec.get("name", sehir_adi)
+            il = sec.get("admin1", "")
+            if il and tr_lower(il) != tr_lower(ad):
+                baslik = f"{tr_upper(il)} • {tr_upper(ad)}"
+            else:
+                baslik = f"TÜRKİYE • {tr_upper(ad)}"
+            return sec["latitude"], sec["longitude"], baslik, ad
+    except Exception:
+        pass
+    return 41.2856, 28.0003, "TEKİRDAĞ • ÇERKEZKÖY", "Çerkezköy"
+
+def hava_durumu_getir(sehir_adi):
+    lat, lon, baslik, kisa_ad = sehir_koordinat_bul(sehir_adi)
     kod_tablo = {
         0: ("Açık ve Güneşli", "☀️", "gunesli"),
         1: ("Az Bulutlu", "🌤️", "gunesli"),
@@ -278,7 +366,7 @@ def hava_durumu_getir():
     }
     try:
         url = (
-            f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}"
+            f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}"
             "&current=temperature_2m,apparent_temperature,weather_code"
             "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max"
             "&timezone=Europe%2FIstanbul"
@@ -288,6 +376,8 @@ def hava_durumu_getir():
         gn = v["daily"]
         durum, ikon, tip = kod_tablo.get(an["weather_code"], ("Değişken", "🌤️", "bulutlu"))
         return {
+            "baslik": baslik,
+            "kisa_ad": kisa_ad,
             "sicak": round(an["temperature_2m"]),
             "hissedilen": round(an["apparent_temperature"]),
             "en_az": round(gn["temperature_2m_min"][0]),
@@ -299,6 +389,7 @@ def hava_durumu_getir():
         }
     except Exception:
         return {
+            "baslik": baslik, "kisa_ad": kisa_ad,
             "sicak": 0, "hissedilen": 0, "en_az": 0, "en_cok": 0,
             "yagis": 0, "durum": "Veri Alınamadı", "ikon": "🌤️", "tip": "bulutlu"
         }
@@ -497,7 +588,7 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, yol):
     f_yazar = font_yukle(19, kalin=True)
 
     # Ust baslik sol
-    d.text((36, 24), SEHIR_BASLIK, font=f_sehir, fill=vurgu + (255,))
+    d.text((36, 24), hava["baslik"], font=f_sehir, fill=vurgu + (255,))
     ozet_satir = f"{hava['durum']}  •  {hava['en_az']}° / {hava['en_cok']}°  •  Yağış %{hava['yagis']}"
     d.text((36, 54), ozet_satir, font=f_durum, fill=(255, 255, 255, 255))
     d.text((36, 90), tarih_uzun, font=f_tarih, fill=(203, 213, 225, 235))
@@ -625,45 +716,56 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, yol):
     kareler[0].save(yol, save_all=True, append_images=kareler[1:], duration=115, loop=0, optimize=True)
     return True
 
-# --- TELEGRAM GÖNDERİMİ (ÇOKLU ALICI DESTEKLİ) ---
+# --- TELEGRAM GÖNDERİMİ (ÇOK ŞEHİRLİ & ÇOK ALICILI) ---
 def brifing_gonder():
-    if not BOT_TOKEN or not CHAT_IDS:
+    alicilar = alicilari_coz()
+    if not BOT_TOKEN or not alicilar:
         raise RuntimeError("TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID eksik! GitHub Secrets ayarlarini kontrol et.")
 
     simdi = datetime.now(TR_TZ)
     tarih_kisa = simdi.strftime("%d.%m.%Y")
-    tarih_uzun = f"{simdi.day} {AYLAR[simdi.month]} {simdi.year}, {GUNLER[simdi.weekday()]}"
+    saat_kisa = simdi.strftime("%H:%M")
+    tarih_uzun = f"{simdi.day} {AYLAR[simdi.month]} {simdi.year}, {GUNLER[simdi.weekday()]}  •  {saat_kisa}"
+    baslik_turu = vakit_basligi(simdi.hour)
 
-    hava = hava_durumu_getir()
     piyasa = piyasa_getir()
     soz, yazar = gunun_sozunu_sec()
+    soz_html = html.escape(soz)
+    yazar_html = html.escape(yazar)
 
-    ozet = (
-        f"{hava['ikon']} <b>Sabah Brifingi • {tarih_kisa}</b>\n"
-        f"📍 Çerkezköy: <b>{hava['sicak']}°C</b> ({hava['durum']}) | {hava['en_az']}°/{hava['en_cok']}°\n"
-        f"💵 Dolar: <b>{tl_yaz(piyasa['usd'], 2)}</b>  •  💶 Euro: <b>{tl_yaz(piyasa['eur'], 2)}</b>\n"
-        f"🪙 Gram: <b>{tl_yaz(piyasa['gram'], 0)}</b>  •  Yarım: <b>{tl_yaz(piyasa['yarim'], 0)}</b>  •  Tam: <b>{tl_yaz(piyasa['tam'], 0)}</b>\n\n"
-        f"<i>“{soz}”</i>\n— <b>{yazar}</b>"
-    )
-
-    gif_yolu = "sabah_kart.gif"
-    gif_bayt = None
-    try:
-        if kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, gif_yolu) and os.path.exists(gif_yolu):
-            with open(gif_yolu, "rb") as f:
-                gif_bayt = f.read()
-    except Exception as e:
-        print(f"Kart olusturma hatasi: {e}")
-
+    sehir_onbellek = {}
     basarili = 0
-    for cid in CHAT_IDS:
+
+    for idx, (cid, sehir) in enumerate(alicilar):
+        sehir_anahtar = tr_lower(sehir)
+        if sehir_anahtar not in sehir_onbellek:
+            hava = hava_durumu_getir(sehir)
+            gif_yolu = f"brifing_kart_{idx}.gif"
+            gif_bayt = None
+            try:
+                if kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, gif_yolu) and os.path.exists(gif_yolu):
+                    with open(gif_yolu, "rb") as f:
+                        gif_bayt = f.read()
+            except Exception as e:
+                print(f"Kart olusturma hatasi ({sehir}): {e}")
+            sehir_onbellek[sehir_anahtar] = (hava, gif_bayt)
+
+        hava, gif_bayt = sehir_onbellek[sehir_anahtar]
+        ozet = (
+            f"{hava['ikon']} <b>{baslik_turu} • {tarih_kisa}</b>\n"
+            f"📍 {html.escape(hava['kisa_ad'])}: <b>{hava['sicak']}°C</b> ({html.escape(hava['durum'])}) | {hava['en_az']}°/{hava['en_cok']}°\n"
+            f"💵 Dolar: <b>{tl_yaz(piyasa['usd'], 2)}</b>  •  💶 Euro: <b>{tl_yaz(piyasa['eur'], 2)}</b>\n"
+            f"🪙 Gram: <b>{tl_yaz(piyasa['gram'], 0)}</b>  •  Yarım: <b>{tl_yaz(piyasa['yarim'], 0)}</b>  •  Tam: <b>{tl_yaz(piyasa['tam'], 0)}</b>\n\n"
+            f"<i>“{soz_html}”</i>\n— <b>{yazar_html}</b>"
+        )
+
         gonderildi = False
         if gif_bayt:
             try:
                 r = requests.post(
                     f"https://api.telegram.org/bot{BOT_TOKEN}/sendAnimation",
                     data={"chat_id": cid, "caption": ozet, "parse_mode": "HTML"},
-                    files={"animation": ("sabah_brifingi.gif", gif_bayt, "image/gif")},
+                    files={"animation": ("gunluk_brifing.gif", gif_bayt, "image/gif")},
                     timeout=45,
                 )
                 if r.ok and r.json().get("ok"):
@@ -693,7 +795,7 @@ def brifing_gonder():
     if basarili == 0:
         raise RuntimeError("Hicbir aliciya Telegram mesaji gonderilemedi!")
 
-    print(f"[{simdi.strftime('%H:%M')}] Telegram brifingi {basarili}/{len(CHAT_IDS)} kisiye gonderildi.")
+    print(f"[{saat_kisa}] {baslik_turu} {basarili}/{len(alicilar)} kisiye gonderildi.")
 
 if __name__ == "__main__":
     brifing_gonder()
