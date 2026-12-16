@@ -5,8 +5,6 @@ import html
 import json
 import math
 import random
-import shutil
-import subprocess
 from datetime import datetime, timezone, timedelta
 import requests
 from bs4 import BeautifulSoup
@@ -18,7 +16,7 @@ VARSAYILAN_SEHIR = "Çerkezköy"
 TR_TZ = timezone(timedelta(hours=3))
 GECMIS_DOSYA = "kullanilan_sozler.json"
 
-WIKI_HEADERS = {"User-Agent": "GunlukBrifingBot/3.0 (Personal Daily Briefing)"}
+WIKI_HEADERS = {"User-Agent": "GunlukBrifingBot/4.0 (Personal Daily Briefing)"}
 WEB_HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"}
 
 AYLAR = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
@@ -447,17 +445,7 @@ def piyasa_getir():
 
     return {"usd": usd, "eur": eur, "gram": gram, "yarim": yarim, "tam": tam}
 
-# --- FULL HD (1920x1080) 24 FPS CAM GİBİ KART ---
-def ffmpeg_hazirla():
-    if shutil.which("ffmpeg"):
-        return True
-    try:
-        subprocess.run(["sudo", "apt-get", "update", "-qq"], check=False, timeout=60)
-        subprocess.run(["sudo", "apt-get", "install", "-y", "-qq", "ffmpeg"], check=False, timeout=120)
-    except Exception:
-        pass
-    return bool(shutil.which("ffmpeg"))
-
+# --- ULTRA KESKİN HD KART (BİLDİRİMDE GÖRÜNEN PNG) ---
 def font_bul(kalin=False):
     tum = glob.glob("/usr/share/fonts/**/*.ttf", recursive=True)
     hedefler = (
@@ -496,7 +484,7 @@ def metin_genislik(draw, metin, font):
 
 def golgeli_yazi(draw, pos, metin, font, fill, golge_ofset=3):
     x, y = pos
-    draw.text((x + golge_ofset, y + golge_ofset), metin, font=font, fill=(0, 0, 0, 120))
+    draw.text((x + golge_ofset, y + golge_ofset), metin, font=font, fill=(0, 0, 0, 125))
     draw.text((x, y), metin, font=font, fill=fill)
 
 def metin_sar(draw, metin, font, max_w):
@@ -524,16 +512,16 @@ def vektor_ikon_ciz(tip):
         cx, cy = 160, 160
         parlak = Image.new("RGBA", (S, S), (0, 0, 0, 0))
         pd = ImageDraw.Draw(parlak)
-        pd.ellipse([cx - 115, cy - 115, cx + 115, cy + 115], fill=(255, 195, 55, 120))
+        pd.ellipse([cx - 120, cy - 120, cx + 120, cy + 120], fill=(255, 195, 55, 130))
         img = Image.alpha_composite(img, parlak.filter(ImageFilter.GaussianBlur(24)))
         d = ImageDraw.Draw(img)
         d.ellipse([cx - 64, cy - 64, cx + 64, cy + 64], fill=(255, 214, 70, 255))
-        d.ellipse([cx - 48, cy - 48, cx + 48, cy + 48], fill=(255, 238, 145, 255))
+        d.ellipse([cx - 48, cy - 48, cx + 48, cy + 48], fill=(255, 240, 155, 255))
         for i in range(8):
             a = i * math.pi / 4
             x1, y1 = cx + math.cos(a) * 86, cy + math.sin(a) * 86
             x2, y2 = cx + math.cos(a) * 124, cy + math.sin(a) * 124
-            d.line([(x1, y1), (x2, y2)], fill=(255, 228, 120, 255), width=16)
+            d.line([(x1, y1), (x2, y2)], fill=(255, 230, 125, 255), width=16)
     elif tip == "bulutlu":
         d.ellipse([48, 122, 174, 244], fill=(226, 236, 248, 245))
         d.ellipse([104, 76, 244, 218], fill=(248, 251, 255, 255))
@@ -558,11 +546,12 @@ def vektor_ikon_ciz(tip):
             d.rounded_rectangle([x1, y, x2, y + 24], radius=12, fill=(216, 228, 242, 245))
 
     lanczos = getattr(Image, "Resampling", Image).LANCZOS
-    return img.resize((152, 152), lanczos)
+    return img.resize((164, 164), lanczos)
 
-def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, mp4_yol, png_yol):
+def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, png_yol):
     from PIL import Image, ImageDraw, ImageFilter
-    W, H, FPS, N = 1920, 1080, 24, 48
+    W, H = 1920, 1080
+    lanczos = getattr(Image, "Resampling", Image).LANCZOS
     bilinear = getattr(Image, "Resampling", Image).BILINEAR
 
     tip = hava["tip"]
@@ -575,7 +564,7 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, mp4_yol, png_yol):
     }
     ust, alt, vurgu = paletler.get(tip, paletler["bulutlu"])
 
-    # 1) Canli Full HD gradyan arka plan
+    # 1) Canli gradyan arka plan
     taban = Image.new("RGBA", (W, H))
     td = ImageDraw.Draw(taban)
     for y in range(H):
@@ -588,14 +577,51 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, mp4_yol, png_yol):
         )
         td.line([(0, y), (W, y)], fill=c)
 
-    # 2) Buzlu Cam UI katmani (1920x1080 keskin tipografi)
+    # 2) Atmosferik isik ve hava katmani
+    BW, BH = 480, 270
+    efekt_k = Image.new("RGBA", (BW, BH), (0, 0, 0, 0))
+    ed = ImageDraw.Draw(efekt_k)
+    if tip == "gunesli":
+        ed.ellipse([230, -130, 590, 220], fill=(255, 190, 60, 115))
+        ed.ellipse([320, -50, 510, 140], fill=(255, 240, 165, 165))
+        ed.polygon([(340, 0), (440, 0), (210, BH), (85, BH)], fill=(255, 225, 135, 40))
+        ed.polygon([(220, 0), (290, 0), (75, BH), (-15, BH)], fill=(255, 210, 115, 26))
+        efekt = efekt_k.filter(ImageFilter.GaussianBlur(18)).resize((W, H), bilinear)
+    elif tip == "bulutlu":
+        for bx, by, bw, bh, a in [(15, 10, 250, 80, 72), (210, 75, 280, 90, 58), (330, 20, 220, 70, 66)]:
+            ed.ellipse([bx, by, bx + bw, by + bh], fill=(195, 222, 255, a))
+        efekt = efekt_k.filter(ImageFilter.GaussianBlur(22)).resize((W, H), bilinear)
+    elif tip == "sisli":
+        for i in range(4):
+            y = 18 + i * 64
+            ed.ellipse([-60, y, BW + 60, y + 60], fill=(218, 230, 245, 55))
+        efekt = efekt_k.filter(ImageFilter.GaussianBlur(22)).resize((W, H), bilinear)
+    else:
+        efekt = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        fd = ImageDraw.Draw(efekt)
+        if tip == "yagmurlu":
+            for i in range(72):
+                x = (i * 137) % W
+                y = (i * 89) % H
+                uz = 54 + (i % 3) * 18
+                fd.line([(x, y), (x - int(uz * 0.45), y + uz)], fill=(165, 220, 255, 115), width=3)
+        elif tip == "karli":
+            for i in range(64):
+                x = (i * 151) % W
+                y = (i * 97) % H
+                r = 4 + (i % 5)
+                fd.ellipse([x - r, y - r, x + r, y + r], fill=(240, 248, 255, 165))
+
+    kare = Image.alpha_composite(taban, efekt)
+
+    # 3) Buzlu Cam UI katmani
     ui = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ui)
 
     f_sehir = font_yukle(36, kalin=True)
-    f_durum = font_yukle(46, kalin=True)
+    f_durum = font_yukle(48, kalin=True)
     f_tarih = font_yukle(32, kalin=False)
-    f_sicak = font_yukle(136, kalin=True)
+    f_sicak = font_yukle(144, kalin=True)
     f_his = font_yukle(32, kalin=False)
     f_kart_baslik = font_yukle(30, kalin=True)
     f_rozet = font_yukle(46, kalin=True)
@@ -605,60 +631,58 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, mp4_yol, png_yol):
     f_soz = font_yukle(40, kalin=False)
     f_yazar = font_yukle(34, kalin=True)
 
-    # Ust baslik sol (Telegram GIF rozeti ustte boslukta kalir, yaziyi ortmez)
-    golgeli_yazi(d, (72, 108), hava["baslik"], f_sehir, vurgu + (255,), 2)
+    # Ust baslik sol
+    golgeli_yazi(d, (72, 58), hava["baslik"], f_sehir, vurgu + (255,), 2)
     ozet_satir = f"{hava['durum']}  •  {hava['en_az']}° / {hava['en_cok']}°  •  Yağış %{hava['yagis']}"
-    golgeli_yazi(d, (72, 158), ozet_satir, f_durum, (255, 255, 255, 255), 3)
-    golgeli_yazi(d, (72, 222), tarih_uzun, f_tarih, (226, 232, 240, 245), 2)
+    golgeli_yazi(d, (72, 108), ozet_satir, f_durum, (255, 255, 255, 255), 3)
+    golgeli_yazi(d, (72, 174), tarih_uzun, f_tarih, (226, 232, 240, 245), 2)
 
-    # Ust baslik sag (Sicaklik + Vektor Ikon)
+    # Ust baslik sag
     sicak_str = f"{hava['sicak']}°"
     sw = metin_genislik(d, sicak_str, f_sicak)
-    golgeli_yazi(d, (1848 - sw, 82), sicak_str, f_sicak, (255, 255, 255, 255), 4)
+    golgeli_yazi(d, (1848 - sw, 42), sicak_str, f_sicak, (255, 255, 255, 255), 4)
     his_str = f"Hissedilen {hava['hissedilen']}°"
     hw = metin_genislik(d, his_str, f_his)
-    golgeli_yazi(d, (1848 - hw, 232), his_str, f_his, (226, 232, 240, 245), 2)
+    golgeli_yazi(d, (1848 - hw, 198), his_str, f_his, (226, 232, 240, 245), 2)
 
     ikon_img = vektor_ikon_ciz(tip)
-    ikon_x = max(1120, 1848 - sw - 180)
-    ui.alpha_composite(ikon_img, (ikon_x, 94))
+    ikon_x = max(1120, 1848 - sw - 190)
+    ui.alpha_composite(ikon_img, (ikon_x, 54))
 
     # Orta Kart 1: DOVIZ KURLARI
-    d.rounded_rectangle([64, 304, 926, 772], radius=40, fill=(8, 14, 28, 178), outline=(255, 255, 255, 62), width=3)
-    d.line([(120, 306), (870, 306)], fill=(255, 255, 255, 110), width=2)
-    d.text((112, 336), "DÖVİZ KURLARI", font=f_kart_baslik, fill=(148, 163, 184, 255))
-    d.line([(112, 392), (878, 392)], fill=(255, 255, 255, 36), width=2)
+    d.rounded_rectangle([64, 268, 926, 748], radius=40, fill=(8, 14, 28, 182), outline=(255, 255, 255, 65), width=3)
+    d.line([(120, 270), (870, 270)], fill=(255, 255, 255, 115), width=2)
+    d.text((112, 302), "DÖVİZ KURLARI", font=f_kart_baslik, fill=(148, 163, 184, 255))
+    d.line([(112, 358), (878, 358)], fill=(255, 255, 255, 38), width=2)
 
-    # Dolar
-    d.rounded_rectangle([112, 434, 198, 520], radius=24, fill=(16, 185, 129, 250))
+    d.rounded_rectangle([112, 404, 198, 490], radius=24, fill=(16, 185, 129, 250))
     rw = metin_genislik(d, "$", f_rozet)
-    d.text((155 - rw // 2, 448), "$", font=f_rozet, fill=(255, 255, 255, 255))
-    d.text((228, 446), "Dolar", font=f_etiket, fill=(241, 245, 249, 255))
+    d.text((155 - rw // 2, 418), "$", font=f_rozet, fill=(255, 255, 255, 255))
+    d.text((228, 416), "Dolar", font=f_etiket, fill=(241, 245, 249, 255))
     usd_s = tl_yaz(piyasa["usd"], 2)
     uw = metin_genislik(d, usd_s, f_deger_b)
-    d.text((878 - uw, 438), usd_s, font=f_deger_b, fill=(255, 255, 255, 255))
+    d.text((878 - uw, 408), usd_s, font=f_deger_b, fill=(255, 255, 255, 255))
 
-    d.line([(112, 574), (878, 574)], fill=(255, 255, 255, 30), width=2)
+    d.line([(112, 548), (878, 548)], fill=(255, 255, 255, 32), width=2)
 
-    # Euro
-    d.rounded_rectangle([112, 620, 198, 706], radius=24, fill=(59, 130, 246, 250))
+    d.rounded_rectangle([112, 594, 198, 680], radius=24, fill=(59, 130, 246, 250))
     rw = metin_genislik(d, "€", f_rozet)
-    d.text((155 - rw // 2, 634), "€", font=f_rozet, fill=(255, 255, 255, 255))
-    d.text((228, 632), "Euro", font=f_etiket, fill=(241, 245, 249, 255))
+    d.text((155 - rw // 2, 608), "€", font=f_rozet, fill=(255, 255, 255, 255))
+    d.text((228, 606), "Euro", font=f_etiket, fill=(241, 245, 249, 255))
     eur_s = tl_yaz(piyasa["eur"], 2)
     ew = metin_genislik(d, eur_s, f_deger_b)
-    d.text((878 - ew, 624), eur_s, font=f_deger_b, fill=(255, 255, 255, 255))
+    d.text((878 - ew, 598), eur_s, font=f_deger_b, fill=(255, 255, 255, 255))
 
     # Orta Kart 2: ALTIN PIYASASI
-    d.rounded_rectangle([962, 304, 1856, 772], radius=40, fill=(8, 14, 28, 178), outline=(251, 191, 36, 84), width=3)
-    d.line([(1018, 306), (1800, 306)], fill=(253, 224, 71, 130), width=2)
-    d.text((1010, 336), "ALTIN PİYASASI", font=f_kart_baslik, fill=(251, 191, 36, 255))
-    d.line([(1010, 392), (1808, 392)], fill=(255, 255, 255, 36), width=2)
+    d.rounded_rectangle([962, 268, 1856, 748], radius=40, fill=(8, 14, 28, 182), outline=(251, 191, 36, 86), width=3)
+    d.line([(1018, 270), (1800, 270)], fill=(253, 224, 71, 135), width=2)
+    d.text((1010, 302), "ALTIN PİYASASI", font=f_kart_baslik, fill=(251, 191, 36, 255))
+    d.line([(1010, 358), (1808, 358)], fill=(255, 255, 255, 38), width=2)
 
     altin_satirlar = [
-        ("Gram",  tl_yaz(piyasa["gram"], 0),  422),
-        ("Yarım", tl_yaz(piyasa["yarim"], 0), 542),
-        ("Tam",   tl_yaz(piyasa["tam"], 0),   662),
+        ("Gram",  tl_yaz(piyasa["gram"], 0),  390),
+        ("Yarım", tl_yaz(piyasa["yarim"], 0), 512),
+        ("Tam",   tl_yaz(piyasa["tam"], 0),   634),
     ]
     for idx, (ad, deger, yy) in enumerate(altin_satirlar):
         d.ellipse([1010, yy + 20, 1040, yy + 50], fill=(245, 158, 11, 255))
@@ -666,122 +690,32 @@ def kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, mp4_yol, png_yol):
         aw = metin_genislik(d, deger, f_deger_k)
         d.text((1808 - aw, yy), deger, font=f_deger_k, fill=(254, 243, 199, 255))
         if idx < 2:
-            d.line([(1010, yy + 96), (1808, yy + 96)], fill=(255, 255, 255, 28), width=2)
+            d.line([(1010, yy + 98), (1808, yy + 98)], fill=(255, 255, 255, 28), width=2)
 
     # Alt Bar: GUNUN SOZU
-    d.rounded_rectangle([64, 804, 1856, 1028], radius=34, fill=(6, 11, 22, 198), outline=(255, 255, 255, 52), width=3)
-    d.line([(116, 806), (1804, 806)], fill=(255, 255, 255, 90), width=2)
-    d.rounded_rectangle([98, 836, 110, 996], radius=6, fill=(245, 158, 11, 255))
+    d.rounded_rectangle([64, 784, 1856, 1024], radius=34, fill=(6, 11, 22, 200), outline=(255, 255, 255, 54), width=3)
+    d.line([(116, 786), (1804, 786)], fill=(255, 255, 255, 92), width=2)
+    d.rounded_rectangle([98, 818, 110, 990], radius=6, fill=(245, 158, 11, 255))
 
     satirlar = metin_sar(d, f"“{soz}”", f_soz, 1660)
     if len(satirlar) == 1:
-        d.text((142, 850), satirlar[0], font=f_soz, fill=(248, 250, 252, 255))
-        yazar_y = 944
+        d.text((142, 838), satirlar[0], font=f_soz, fill=(248, 250, 252, 255))
+        yazar_y = 936
     else:
-        d.text((142, 830), satirlar[0], font=f_soz, fill=(248, 250, 252, 255))
-        d.text((142, 888), satirlar[1], font=f_soz, fill=(248, 250, 252, 255))
-        yazar_y = 958
+        d.text((142, 816), satirlar[0], font=f_soz, fill=(248, 250, 252, 255))
+        d.text((142, 876), satirlar[1], font=f_soz, fill=(248, 250, 252, 255))
+        yazar_y = 950
 
     yazar_str = f"— {yazar}"
     yw = metin_genislik(d, yazar_str, f_yazar)
     d.text((1812 - yw, yazar_y), yazar_str, font=f_yazar, fill=(251, 191, 36, 255))
 
-    # 3) Canli, akici, kesintisiz (seamless loop) HD animasyon kareleri
-    BW, BH = 480, 270
-    def kare_uret(f):
-        t = f / N
-        faz = 2 * math.pi * t
-        efekt_k = Image.new("RGBA", (BW, BH), (0, 0, 0, 0))
-        ed = ImageDraw.Draw(efekt_k)
+    # 1920x1080 cizilip Telegram'in bozmadigi 1280x720 netlige kayipsiz indirilir
+    son = Image.alpha_composite(kare, ui).convert("RGB").resize((1280, 720), lanczos)
+    son.save(png_yol, "PNG", optimize=True)
+    return True
 
-        if tip == "gunesli":
-            gx, gy = 415, 42
-            p = math.sin(faz) * 14
-            ed.ellipse([gx - 175 - p, gy - 175 - p, gx + 175 + p, gy + 175 + p], fill=(255, 185, 55, 105))
-            ed.ellipse([gx - 95 - p * 0.6, gy - 95 - p * 0.6, gx + 95 + p * 0.6, gy + 95 + p * 0.6], fill=(255, 236, 150, 155))
-            kay1 = int(math.sin(faz) * 28)
-            kay2 = int(math.cos(faz) * 22)
-            ed.polygon([(330 + kay1, 0), (430 + kay1, 0), (210 + kay1, BH), (90 + kay1, BH)], fill=(255, 224, 130, 38))
-            ed.polygon([(220 + kay2, 0), (290 + kay2, 0), (80 + kay2, BH), (-10 + kay2, BH)], fill=(255, 210, 110, 24))
-            efekt = efekt_k.filter(ImageFilter.GaussianBlur(18)).resize((W, H), bilinear)
-
-        elif tip == "bulutlu":
-            for bx, by, bw, bh, tur, a in [
-                (20, 14, 240, 74, 1, 68),
-                (210, 82, 280, 86, 1, 56),
-                (350, 26, 220, 66, 1, 64),
-                (90, 150, 300, 90, 1, 40),
-            ]:
-                span = BW + bw
-                x = int((bx + t * span * tur) % span) - bw
-                ed.ellipse([x, by, x + bw, by + bh], fill=(190, 220, 255, a))
-            efekt = efekt_k.filter(ImageFilter.GaussianBlur(22)).resize((W, H), bilinear)
-
-        elif tip == "sisli":
-            for i in range(4):
-                y = 18 + i * 64
-                kay = int(math.sin(faz + i * 1.5) * 52)
-                ed.ellipse([kay - 80, y, BW + kay + 80, y + 60], fill=(216, 228, 244, 54))
-            efekt = efekt_k.filter(ImageFilter.GaussianBlur(22)).resize((W, H), bilinear)
-
-        else:
-            efekt = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            fd = ImageDraw.Draw(efekt)
-            if tip == "yagmurlu":
-                for i in range(72):
-                    x0 = (i * 137) % (W + 120)
-                    y0 = (i * 89) % (H + 120)
-                    x = (x0 - int(t * (W + 120))) % (W + 120) - 60
-                    y = (y0 + int(t * (H + 120) * 3)) % (H + 120) - 60
-                    uz = 52 + (i % 3) * 18
-                    fd.line([(x, y), (x - int(uz * 0.45), y + uz)], fill=(165, 220, 255, 115), width=3)
-            elif tip == "karli":
-                for i in range(64):
-                    x0 = (i * 151) % W
-                    y0 = (i * 97) % (H + 80)
-                    x = (x0 + int(math.sin(faz + i) * 38)) % W
-                    y = (y0 + int(t * (H + 80))) % (H + 80) - 40
-                    r = 4 + (i % 5)
-                    a = 135 + (i % 4) * 25
-                    fd.ellipse([x - r, y - r, x + r, y + r], fill=(240, 248, 255, a))
-
-        kare = Image.alpha_composite(taban, efekt)
-        kare = Image.alpha_composite(kare, ui)
-        return kare.convert("RGB")
-
-    # Ilk kareyi yedek HD PNG olarak da hazirla
-    ilk_kare = kare_uret(0)
-    ilk_kare.save(png_yol, "PNG", optimize=True)
-
-    if ffmpeg_hazirla():
-        cmd = [
-            "ffmpeg", "-y",
-            "-f", "rawvideo", "-vcodec", "rawvideo",
-            "-s", f"{W}x{H}", "-pix_fmt", "rgb24", "-r", str(FPS),
-            "-i", "-",
-            "-an",
-            "-c:v", "libx264", "-pix_fmt", "yuv420p",
-            "-crf", "16", "-preset", "fast",
-            "-movflags", "+faststart",
-            mp4_yol,
-        ]
-        try:
-            proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-            proc.stdin.write(ilk_kare.tobytes())
-            for f in range(1, N):
-                proc.stdin.write(kare_uret(f).tobytes())
-            proc.stdin.close()
-            err = proc.stderr.read().decode("utf-8", errors="ignore")
-            proc.wait(timeout=60)
-            if proc.returncode == 0 and os.path.exists(mp4_yol) and os.path.getsize(mp4_yol) > 1000:
-                return "mp4", mp4_yol
-            print(f"ffmpeg uyari: {err[-300:]}")
-        except Exception as e:
-            print(f"MP4 kodlama hatasi: {e}")
-
-    return "png", png_yol
-
-# --- TELEGRAM GÖNDERİMİ (FULL HD MP4 + ÇOK ŞEHİRLİ) ---
+# --- TELEGRAM GÖNDERİMİ (BİLDİRİMDE GÖRÜNEN HD FOTOĞRAF) ---
 def brifing_gonder():
     alicilar = alicilari_coz()
     if not BOT_TOKEN or not alicilar:
@@ -805,20 +739,17 @@ def brifing_gonder():
         sehir_anahtar = tr_lower(sehir)
         if sehir_anahtar not in sehir_onbellek:
             hava = hava_durumu_getir(sehir)
-            mp4_yol = f"brifing_kart_{idx}.mp4"
             png_yol = f"brifing_kart_{idx}.png"
-            medya_tur, medya_bayt = None, None
+            img_bayt = None
             try:
-                tur, yol = kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, mp4_yol, png_yol)
-                if yol and os.path.exists(yol):
-                    with open(yol, "rb") as f:
-                        medya_bayt = f.read()
-                    medya_tur = tur
+                if kart_olustur(hava, piyasa, soz, yazar, tarih_uzun, png_yol) and os.path.exists(png_yol):
+                    with open(png_yol, "rb") as f:
+                        img_bayt = f.read()
             except Exception as e:
                 print(f"Kart olusturma hatasi ({sehir}): {e}")
-            sehir_onbellek[sehir_anahtar] = (hava, medya_tur, medya_bayt)
+            sehir_onbellek[sehir_anahtar] = (hava, img_bayt)
 
-        hava, medya_tur, medya_bayt = sehir_onbellek[sehir_anahtar]
+        hava, img_bayt = sehir_onbellek[sehir_anahtar]
         ozet = (
             f"{hava['ikon']} <b>{baslik_turu} • {tarih_kisa}</b>\n"
             f"📍 {html.escape(hava['kisa_ad'])}: <b>{hava['sicak']}°C</b> ({html.escape(hava['durum'])}) | {hava['en_az']}°/{hava['en_cok']}°\n"
@@ -828,29 +759,7 @@ def brifing_gonder():
         )
 
         gonderildi = False
-        if medya_bayt and medya_tur == "mp4":
-            try:
-                r = requests.post(
-                    f"https://api.telegram.org/bot{BOT_TOKEN}/sendAnimation",
-                    data={
-                        "chat_id": cid,
-                        "caption": ozet,
-                        "parse_mode": "HTML",
-                        "width": 1920,
-                        "height": 1080,
-                        "disable_notification": "false",
-                    },
-                    files={"animation": ("gunluk_brifing.mp4", medya_bayt, "video/mp4")},
-                    timeout=60,
-                )
-                if r.ok and r.json().get("ok"):
-                    gonderildi = True
-                else:
-                    print(f"Telegram MP4 hatasi ({cid}): {r.text}")
-            except Exception as e:
-                print(f"MP4 gonderim hatasi ({cid}): {e}")
-
-        if not gonderildi and medya_bayt and medya_tur == "png":
+        if img_bayt:
             try:
                 r = requests.post(
                     f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto",
@@ -860,7 +769,7 @@ def brifing_gonder():
                         "parse_mode": "HTML",
                         "disable_notification": "false",
                     },
-                    files={"photo": ("gunluk_brifing.png", medya_bayt, "image/png")},
+                    files={"photo": ("gunluk_brifing.png", img_bayt, "image/png")},
                     timeout=45,
                 )
                 if r.ok and r.json().get("ok"):
@@ -890,7 +799,7 @@ def brifing_gonder():
     if basarili == 0:
         raise RuntimeError("Hicbir aliciya Telegram mesaji gonderilemedi!")
 
-    print(f"[{saat_kisa}] {baslik_turu} ({medya_tur}) {basarili}/{len(alicilar)} kisiye gonderildi.")
+    print(f"[{saat_kisa}] {baslik_turu} (HD PNG) {basarili}/{len(alicilar)} kisiye gonderildi.")
 
 if __name__ == "__main__":
     brifing_gonder()
