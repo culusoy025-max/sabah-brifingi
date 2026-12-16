@@ -32,5 +32,5 @@ jobs:
         run: |
           git config user.name "Gunluk Brifing Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add kullanilan_sozler.json
+          git add kullanilan_sozler.json kart_0.jpg
           git diff --staged --quiet || (git commit -m "Gunun sozu kaydedildi" && git push)
