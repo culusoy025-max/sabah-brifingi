@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1634">
 <title>Günlük Brifing</title>
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b1634'/><circle cx='50' cy='50' r='24' fill='%23fbbf24'/></svg>">
 <style>
 :root{--bg:linear-gradient(160deg,#0b1634 0%,#1d355e 52%,#264876 100%);--acc:#93c5fd}
@@ -167,6 +168,7 @@ async function yukle(){
   $("foot").textContent=`Son brifing saati: ${v.saat||"--:--"}`;
 }
 $("ref").onclick=yukle;yukle();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js");
 </script>
 </body>
 </html>
