@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b1634">
+<title>Günlük Brifing</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b1634'/><circle cx='50' cy='50' r='24' fill='%23fbbf24'/></svg>">
+<style>
+:root{--bg:linear-gradient(160deg,#0b1634 0%,#1d355e 52%,#264876 100%);--acc:#93c5fd}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100dvh;font-family:system-ui,-apple-system,Roboto,sans-serif;color:#f8fafc;background:var(--bg);overflow-x:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:520px;min-height:100dvh;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.loc{font-size:13px;font-weight:700;letter-spacing:1.3px;color:var(--acc);text-transform:uppercase}
+.date{font-size:14px;color:rgba(226,232,240,.85);margin-top:4px}
+.btn{width:40px;height:40px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(8,14,28,.45);color:#fff;font-size:20px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(12px);flex-shrink:0}
+.btn.spin{animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hero{display:flex;justify-content:space-between;align-items:center;padding:6px 4px}
+.temp{font-size:74px;font-weight:800;line-height:1;letter-spacing:-3px;text-shadow:0 6px 24px rgba(0,0,0,.35)}
+.cond{font-size:21px;font-weight:700;margin-top:6px}
+.meta{font-size:14px;color:rgba(226,232,240,.88);margin-top:5px}
+.ico{font-size:72px;line-height:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35));animation:fl 4s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.card{background:rgba(8,14,28,.58);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:16px 18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.card.gold{border-color:rgba(251,191,36,.32)}
+.ctitle{font-size:12px;font-weight:800;letter-spacing:1.4px;color:#94a3b8;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.09);margin-bottom:4px}
+.card.gold .ctitle{color:#fbbf24}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0}
+.row+.row{border-top:1px solid rgba(255,255,255,.08)}
+.lbl{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;color:#f1f5f9}
+.badge{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff}
+.usd{background:#10b981}.eur{background:#3b82f6}
+.dot{width:11px;height:11px;border-radius:50%;background:#f59e0b;box-shadow:0 0 10px rgba(245,158,11,.7)}
+.val{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
+.card.gold .val{color:#fef3c7}
+.quote{position:relative;padding:18px 18px 16px 24px;background:rgba(6,11,22,.68)}
+.quote::before{content:"";position:absolute;left:12px;top:16px;bottom:16px;width:4px;border-radius:4px;background:#f59e0b}
+.qtxt{font-size:18px;line-height:1.48;color:#f8fafc;font-weight:500}
+.qauth{text-align:right;margin-top:10px;font-size:14px;font-weight:700;color:#fbbf24}
+.foot{text-align:center;font-size:12px;color:rgba(226,232,240,.58)}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main class="wrap">
+  <div>
+    <div class="top">
+      <div>
+        <div class="loc" id="loc">YÜKLENİYOR...</div>
+        <div class="date" id="date">Günlük brifing hazırlanıyor</div>
+      </div>
+      <button class="btn" id="ref" aria-label="Yenile">↻</button>
+    </div>
+    <section class="hero">
+      <div>
+        <div class="temp" id="temp">--°</div>
+        <div class="cond" id="cond">—</div>
+        <div class="meta" id="meta">Hissedilen --° • Yağış %--</div>
+      </div>
+      <div class="ico" id="ico">🌤️</div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="ctitle">DÖVİZ KURLARI</div>
+    <div class="row"><div class="lbl"><span class="badge usd">$</span>Dolar</div><div class="val" id="usd">—</div></div>
+    <div class="row"><div class="lbl"><span class="badge eur">€</span>Euro</div><div class="val" id="eur">—</div></div>
+  </section>
+
+  <section class="card gold">
+    <div class="ctitle">ALTIN PİYASASI</div>
+    <div class="row"><div class="lbl"><span class="dot"></span>Gram</div><div class="val" id="gram">—</div></div>
+    <div class="row"><div class="lbl"><span class="dot"></span>Yarım</div><div class="val" id="yarim">—</div></div>
+    <div class="row"><div class="lbl"><span class="dot"></span>Tam</div><div class="val" id="tam">—</div></div>
+  </section>
+
+  <section class="card quote">
+    <div class="qtxt" id="qtxt">“Veriler yükleniyor...”</div>
+    <div class="qauth" id="qauth"></div>
+  </section>
+
+  <div class="foot" id="foot">Son güncelleme bekleniyor</div>
+</main>
+<script>
+const PAL={
+  gunesli:["linear-gradient(160deg,#0a2054 0%,#263d70 46%,#b8621c 100%)","#fde076","#0a2054"],
+  bulutlu:["linear-gradient(160deg,#0b1634 0%,#1d355e 52%,#264876 100%)","#93c5fd","#0b1634"],
+  yagmurlu:["linear-gradient(160deg,#07122a 0%,#0e2c4f 52%,#123e68 100%)","#67e8f9","#07122a"],
+  karli:["linear-gradient(160deg,#0a1c40 0%,#1c4275 52%,#24568a 100%)","#bae6fd","#0a1c40"],
+  sisli:["linear-gradient(160deg,#101a2c 0%,#28394f 52%,#3a4e68 100%)","#e2e8f0","#101a2c"]
+};
+const cv=document.getElementById("fx"),cx=cv.getContext("2d");
+let W=0,H=0,tip="bulutlu",pts=[],raf=0;
+function resize(){
+  const d=Math.min(devicePixelRatio||1,2);
+  W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+}
+addEventListener("resize",resize);resize();
+function initFx(t){
+  tip=t||"bulutlu";pts=[];
+  const n=tip==="yagmurlu"?75:tip==="karli"?55:tip==="gunesli"?28:12;
+  for(let i=0;i<n;i++)pts.push({
+    x:Math.random()*W,y:Math.random()*H,
+    r:tip==="bulutlu"||tip==="sisli"?90+Math.random()*130:1.5+Math.random()*3.5,
+    s:tip==="yagmurlu"?11+Math.random()*8:tip==="karli"?1+Math.random()*2:.2+Math.random()*.5,
+    a:.15+Math.random()*.5,p:Math.random()*6.28
+  });
+  if(!raf)loop();
+}
+function loop(){
+  cx.clearRect(0,0,W,H);
+  if(tip==="gunesli"){
+    const g=cx.createRadialGradient(W*.85,H*.08,10,W*.85,H*.08,W*.75);
+    g.addColorStop(0,"rgba(255,220,120,.42)");g.addColorStop(.5,"rgba(255,175,60,.14)");g.addColorStop(1,"rgba(0,0,0,0)");
+    cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    pts.forEach(p=>{p.y-=p.s*.5;p.p+=.015;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
+      cx.beginPath();cx.arc(p.x+Math.sin(p.p)*12,p.y,p.r,0,6.28);cx.fillStyle=`rgba(255,235,165,${p.a*.5})`;cx.fill();});
+  }else if(tip==="yagmurlu"){
+    cx.strokeStyle="rgba(165,225,255,.42)";cx.lineWidth=1.5;cx.beginPath();
+    pts.forEach(p=>{p.y+=p.s;p.x-=p.s*.25;if(p.y>H){p.y=-20;p.x=Math.random()*(W+80)}
+      cx.moveTo(p.x,p.y);cx.lineTo(p.x-5,p.y+22);});cx.stroke();
+  }else if(tip==="karli"){
+    pts.forEach(p=>{p.y+=p.s;p.p+=.02;p.x+=Math.sin(p.p)*.8;if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
+      cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fillStyle=`rgba(240,248,255,${p.a+.2})`;cx.fill();});
+  }else{
+    pts.forEach(p=>{p.x+=p.s;if(p.x-p.r>W){p.x=-p.r;p.y=Math.random()*H*.7}
+      const g=cx.createRadialGradient(p.x,p.y,10,p.x,p.y,p.r);
+      g.addColorStop(0,`rgba(205,225,255,${tip==="sisli"?.11:.09})`);g.addColorStop(1,"rgba(0,0,0,0)");
+      cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();});
+  }
+  raf=requestAnimationFrame(loop);
+}
+const $=id=>document.getElementById(id);
+async function yukle(){
+  const b=$("ref");b.classList.add("spin");
+  const urls=[
+    "https://raw.githubusercontent.com/culusoy025-max/sabah-brifingi/main/veri.json?t="+Date.now(),
+    "./veri.json?t="+Date.now()
+  ];
+  let v=null;
+  for(const u of urls){try{const r=await fetch(u,{cache:"no-store"});if(r.ok){v=await r.json();break;}}catch(e){}}
+  b.classList.remove("spin");
+  if(!v){$("loc").textContent="VERİ BEKLENİYOR";$("date").textContent="Actions çalıştırıldığında burası dolacak";return;}
+  const h=v.hava||{},p=v.piyasa||{},pal=PAL[h.tip]||PAL.bulutlu;
+  document.documentElement.style.setProperty("--bg",pal[0]);
+  document.documentElement.style.setProperty("--acc",pal[1]);
+  document.querySelector('meta[name="theme-color"]').content=pal[2];
+  initFx(h.tip);
+  $("loc").textContent=h.baslik||"ÇERKEZKÖY";
+  $("date").textContent=`${v.tarih||""} • ${v.vakit||""}`;
+  $("temp").textContent=`${h.sicak??"--"}°`;
+  $("cond").textContent=h.durum||"";
+  $("meta").textContent=`Hissedilen ${h.his??"--"}° • ${h.min??"--"}°/${h.max??"--"}° • Yağış %${h.yagis??0}`;
+  $("ico").textContent=h.ikon||"🌤️";
+  $("usd").textContent=p.usd||"—";
+  $("eur").textContent=p.eur||"—";
+  $("gram").textContent=p.gram||"—";
+  $("yarim").textContent=p.yarim||"—";
+  $("tam").textContent=p.tam||"—";
+  $("qtxt").textContent=`“${v.soz||""}”`;
+  $("qauth").textContent=v.yazar?`— ${v.yazar}`:"";
+  $("foot").textContent=`Son brifing saati: ${v.saat||"--:--"}`;
+}
+$("ref").onclick=yukle;yukle();
+</script>
+</body>
+</html>
