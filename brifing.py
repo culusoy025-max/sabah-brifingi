@@ -4,10 +4,11 @@ import requests
 from bs4 import BeautifulSoup
 
 RAW_TOPICS = os.environ.get("NTFY_TOPIC", "").strip()
+WEB_URL = "https://culusoy025-max.github.io/sabah-brifingi/"
 VARSAYILAN_SEHIR = "Çerkezköy"
 TR_TZ = timezone(timedelta(hours=3))
 GECMIS_DOSYA = "kullanilan_sozler.json"
-WIKI_H = {"User-Agent": "GunlukBrifingBot/5.3"}
+WIKI_H = {"User-Agent": "GunlukBrifingBot/5.4"}
 WEB_H = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"}
 AYLAR = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
@@ -175,7 +176,8 @@ def gunun_sozunu_sec():
     gecmis = []
     if os.path.exists(GECMIS_DOSYA):
         try:
-            gecmis = json.load(open(GECMIS_DOSYA, encoding="utf-8"))
+            with open(GECMIS_DOSYA, encoding="utf-8") as f:
+                gecmis = json.load(f)
         except Exception:
             gecmis = []
     gset = set(gecmis)
@@ -188,7 +190,8 @@ def gunun_sozunu_sec():
             ana = soz_anahtari(soz)
             if ana not in gset:
                 gecmis.append(ana)
-                json.dump(gecmis, open(GECMIS_DOSYA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+                with open(GECMIS_DOSYA, "w", encoding="utf-8") as f:
+                    json.dump(gecmis, f, ensure_ascii=False, indent=2)
                 return soz, yazar
     yedek = list(YEDEK_SOZLER)
     random.shuffle(yedek)
@@ -196,7 +199,8 @@ def gunun_sozunu_sec():
         ana = soz_anahtari(soz)
         if ana not in gset:
             gecmis.append(ana)
-            json.dump(gecmis, open(GECMIS_DOSYA, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+            with open(GECMIS_DOSYA, "w", encoding="utf-8") as f:
+                json.dump(gecmis, f, ensure_ascii=False, indent=2)
             return soz, yazar
     return random.choice(YEDEK_SOZLER)
 
@@ -479,7 +483,8 @@ def brifing_gonder():
         raise RuntimeError("NTFY_TOPIC eksik!")
     simdi = datetime.now(TR_TZ)
     saat = simdi.strftime("%H:%M")
-    tarih_uzun = f"{simdi.day} {AYLAR[simdi.month]} {simdi.year}, {GUNLER[simdi.weekday()]}  •  {saat}"
+    tarih_kisa = f"{simdi.day} {AYLAR[simdi.month]} {simdi.year}, {GUNLER[simdi.weekday()]}"
+    tarih_uzun = f"{tarih_kisa}  •  {saat}"
     vakit = vakit_basligi(simdi.hour)
     piyasa = piyasa_getir()
     soz, yazar = gunun_sozunu_sec()
@@ -497,12 +502,25 @@ def brifing_gonder():
                 print(f"Kart hatasi: {e}")
             cache[key] = (hava, bayt)
         hava, bayt = cache[key]
+
+        if idx == 0:
+            with open("veri.json", "w", encoding="utf-8") as f:
+                json.dump({
+                    "vakit": vakit, "saat": saat, "tarih": tarih_kisa, "hava": hava,
+                    "piyasa": {
+                        "usd": tl_yaz(piyasa["usd"], 2), "eur": tl_yaz(piyasa["eur"], 2),
+                        "gram": tl_yaz(piyasa["gram"], 0), "yarim": tl_yaz(piyasa["yarim"], 0),
+                        "tam": tl_yaz(piyasa["tam"], 0),
+                    },
+                    "soz": soz, "yazar": yazar,
+                }, f, ensure_ascii=False, indent=2)
+
         baslik = f"{hava['ikon']} {vakit} • {hava['kisa']} {hava['sicak']}°C"
         mesaj = f"Dolar {tl_yaz(piyasa['usd'], 2)} • Euro {tl_yaz(piyasa['eur'], 2)} • Gram {tl_yaz(piyasa['gram'], 0)}\n“{soz}” — {yazar}"
         url, gitti = f"https://ntfy.sh/{topic}", False
         if bayt:
             try:
-                r = requests.put(url, params={"title": "\u200b", "message": "\u200b", "priority": "high"},
+                r = requests.put(url, params={"title": "\u200b", "message": "\u200b", "priority": "high", "click": WEB_URL},
                     headers={"Filename": "gunluk_brifing.jpg", "Content-Type": "image/jpeg"}, data=bayt, timeout=45)
                 gitti = r.ok
                 if not r.ok:
@@ -510,7 +528,7 @@ def brifing_gonder():
             except Exception as e:
                 print(f"ntfy baglanti hatasi: {e}")
         if not gitti:
-            r = requests.post(url, params={"title": baslik, "priority": "high"}, data=mesaj.encode("utf-8"), timeout=20)
+            r = requests.post(url, params={"title": baslik, "priority": "high", "click": WEB_URL}, data=mesaj.encode("utf-8"), timeout=20)
             gitti = r.ok
         if gitti:
             ok += 1
