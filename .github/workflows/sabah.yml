@@ -29,7 +29,10 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python brifing.py
       - name: Kullanilan Sozu Kaydet
-        run: |
+        run:
+          if [ ! -f icon-512.png ]; then
+            python -c "from PIL import Image,ImageDraw,ImageFilter; im=Image.new('RGBA',(512,512),(11,22,52,255)); g=Image.new('RGBA',(512,512),(0,0,0,0)); ImageDraw.Draw(g).ellipse([96,96,416,416],fill=(251,191,36,120)); im=Image.alpha_composite(im,g.filter(ImageFilter.GaussianBlur(28))); d=ImageDraw.Draw(im); d.ellipse([146,146,366,366],fill=(251,191,36,255)); d.ellipse([168,168,344,344],fill=(254,240,138,255)); im.save('icon-512.png'); im.resize((192,192),Image.Resampling.LANCZOS).save('icon-192.png')"
+          fi  
           git config user.name "Gunluk Brifing Bot"
           git config user.email "bot@users.noreply.github.com"
           git add kullanilan_sozler.json kart_0.jpg
