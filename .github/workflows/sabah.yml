@@ -26,8 +26,7 @@ jobs:
           pip install -q requests pillow beautifulsoup4
       - name: Brifingi Gonder
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python brifing.py
       - name: Kullanilan Sozu Kaydet
         run: |
