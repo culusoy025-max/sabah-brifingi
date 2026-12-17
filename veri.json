@@ -1,14 +1,14 @@
 {
-  "vakit": "Sabah Brifingi",
-  "saat": "07:32",
+  "vakit": "Öğle Brifingi",
+  "saat": "14:28",
   "tarih": "17 Aralık 2026, Perşembe",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 0,
-    "his": -3,
-    "min": 0,
-    "max": 7,
+    "sicak": 6,
+    "his": 3,
+    "min": -1,
+    "max": 6,
     "yagis": 0,
     "durum": "Açık ve Güneşli",
     "ikon": "☀️",
@@ -16,11 +16,11 @@
   },
   "piyasa": {
     "usd": "51,31 TL",
-    "eur": "54,93 TL",
-    "gram": "6.070 TL",
-    "yarim": "19.910 TL",
-    "tam": "39.819 TL"
+    "eur": "55,05 TL",
+    "gram": "6.061 TL",
+    "yarim": "20.031 TL",
+    "tam": "39.952 TL"
   },
-  "soz": "Tek çıkar yol, gözlerimizi kendi içimize çevirmemizdir.",
-  "yazar": "Rainer Maria Rilke"
+  "soz": "Zaman en değerli varlığındır ve asla geri dönmez.",
+  "yazar": "Epiktetos"
 }
