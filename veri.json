@@ -1,26 +1,26 @@
 {
-  "vakit": "Öğle Brifingi",
-  "saat": "14:28",
+  "vakit": "Akşam Brifingi",
+  "saat": "19:03",
   "tarih": "17 Aralık 2026, Perşembe",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 6,
-    "his": 3,
+    "sicak": 4,
+    "his": 1,
     "min": -1,
-    "max": 6,
+    "max": 8,
     "yagis": 0,
-    "durum": "Açık ve Güneşli",
-    "ikon": "☀️",
+    "durum": "Az Bulutlu",
+    "ikon": "🌤️",
     "tip": "gunesli"
   },
   "piyasa": {
-    "usd": "51,31 TL",
-    "eur": "55,05 TL",
-    "gram": "6.061 TL",
-    "yarim": "20.031 TL",
-    "tam": "39.952 TL"
+    "usd": "51,30 TL",
+    "eur": "55,03 TL",
+    "gram": "6.058 TL",
+    "yarim": "19.870 TL",
+    "tam": "39.740 TL"
   },
-  "soz": "Zaman en değerli varlığındır ve asla geri dönmez.",
-  "yazar": "Epiktetos"
+  "soz": "Zihin paraşüt gibidir. Açılmazsa çalışmaz.",
+  "yazar": "Frank Zappa"
 }
