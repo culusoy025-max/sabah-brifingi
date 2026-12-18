@@ -1,26 +1,26 @@
 {
-  "vakit": "Akşam Brifingi",
-  "saat": "19:03",
-  "tarih": "17 Aralık 2026, Perşembe",
+  "vakit": "Sabah Brifingi",
+  "saat": "07:35",
+  "tarih": "18 Aralık 2026, Cuma",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 4,
-    "his": 1,
-    "min": -1,
-    "max": 8,
+    "sicak": 2,
+    "his": 0,
+    "min": 2,
+    "max": 11,
     "yagis": 0,
-    "durum": "Az Bulutlu",
-    "ikon": "🌤️",
+    "durum": "Açık ve Güneşli",
+    "ikon": "☀️",
     "tip": "gunesli"
   },
   "piyasa": {
-    "usd": "51,30 TL",
-    "eur": "55,03 TL",
-    "gram": "6.058 TL",
-    "yarim": "19.870 TL",
-    "tam": "39.740 TL"
+    "usd": "51,43 TL",
+    "eur": "55,21 TL",
+    "gram": "6.070 TL",
+    "yarim": "20.066 TL",
+    "tam": "40.033 TL"
   },
-  "soz": "Zihin paraşüt gibidir. Açılmazsa çalışmaz.",
-  "yazar": "Frank Zappa"
+  "soz": "Yalancının cezası kimsenin kendisine inanmayışı değil, asıl kendisinin kimseye inanmayışıdır.",
+  "yazar": "George Bernard Shaw"
 }
