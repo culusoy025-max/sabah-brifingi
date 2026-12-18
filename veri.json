@@ -1,26 +1,26 @@
 {
-  "vakit": "Sabah Brifingi",
-  "saat": "07:35",
+  "vakit": "Öğle Brifingi",
+  "saat": "14:30",
   "tarih": "18 Aralık 2026, Cuma",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 2,
-    "his": 0,
+    "sicak": 10,
+    "his": 7,
     "min": 2,
-    "max": 11,
+    "max": 10,
     "yagis": 0,
-    "durum": "Açık ve Güneşli",
-    "ikon": "☀️",
+    "durum": "Az Bulutlu",
+    "ikon": "🌤️",
     "tip": "gunesli"
   },
   "piyasa": {
-    "usd": "51,43 TL",
-    "eur": "55,21 TL",
-    "gram": "6.070 TL",
-    "yarim": "20.066 TL",
-    "tam": "40.033 TL"
+    "usd": "51,39 TL",
+    "eur": "55,10 TL",
+    "gram": "6.072 TL",
+    "yarim": "19.916 TL",
+    "tam": "39.831 TL"
   },
-  "soz": "Yalancının cezası kimsenin kendisine inanmayışı değil, asıl kendisinin kimseye inanmayışıdır.",
-  "yazar": "George Bernard Shaw"
+  "soz": "Çok mal haramsız, çok söz yalansız olmaz.",
+  "yazar": "Yunus Emre"
 }
