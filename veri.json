@@ -1,26 +1,26 @@
 {
-  "vakit": "Sabah Brifingi",
-  "saat": "07:28",
+  "vakit": "Öğle Brifingi",
+  "saat": "14:23",
   "tarih": "19 Aralık 2026, Cumartesi",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 4,
-    "his": 2,
+    "sicak": 13,
+    "his": 9,
     "min": 4,
     "max": 13,
-    "yagis": 5,
+    "yagis": 0,
     "durum": "Kapalı",
     "ikon": "☁️",
     "tip": "bulutlu"
   },
   "piyasa": {
-    "usd": "51,42 TL",
-    "eur": "54,89 TL",
-    "gram": "6.030 TL",
-    "yarim": "19.777 TL",
-    "tam": "39.555 TL"
+    "usd": "51,40 TL",
+    "eur": "54,92 TL",
+    "gram": "6.036 TL",
+    "yarim": "19.800 TL",
+    "tam": "39.599 TL"
   },
-  "soz": "Acı çekenler ile acı çektirenler aynıdır.",
-  "yazar": "Arthur Schopenhauer"
+  "soz": "Başarı için yürekli çıkışlar gereklidir.",
+  "yazar": "Abdullah Öcalan"
 }
