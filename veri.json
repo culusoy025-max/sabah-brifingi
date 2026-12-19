@@ -1,12 +1,12 @@
 {
-  "vakit": "Öğle Brifingi",
-  "saat": "14:23",
+  "vakit": "Akşam Brifingi",
+  "saat": "18:57",
   "tarih": "19 Aralık 2026, Cumartesi",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 13,
-    "his": 9,
+    "sicak": 10,
+    "his": 7,
     "min": 4,
     "max": 13,
     "yagis": 0,
@@ -15,12 +15,12 @@
     "tip": "bulutlu"
   },
   "piyasa": {
-    "usd": "51,40 TL",
-    "eur": "54,92 TL",
-    "gram": "6.036 TL",
-    "yarim": "19.800 TL",
-    "tam": "39.599 TL"
+    "usd": "51,42 TL",
+    "eur": "54,89 TL",
+    "gram": "6.030 TL",
+    "yarim": "20.008 TL",
+    "tam": "39.868 TL"
   },
-  "soz": "Başarı için yürekli çıkışlar gereklidir.",
-  "yazar": "Abdullah Öcalan"
+  "soz": "İnsanlığın en kötü özelliği, olumlu bir şeyi hemen olumsuza çevirebilmesi.",
+  "yazar": "Selçuk Yöntem"
 }
