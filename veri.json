@@ -1,26 +1,26 @@
 {
-  "vakit": "Akşam Brifingi",
-  "saat": "18:57",
-  "tarih": "19 Aralık 2026, Cumartesi",
+  "vakit": "Sabah Brifingi",
+  "saat": "07:28",
+  "tarih": "20 Aralık 2026, Pazar",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
     "sicak": 10,
-    "his": 7,
-    "min": 4,
-    "max": 13,
-    "yagis": 0,
-    "durum": "Kapalı",
-    "ikon": "☁️",
-    "tip": "bulutlu"
+    "his": 8,
+    "min": 10,
+    "max": 15,
+    "yagis": 3,
+    "durum": "Az Bulutlu",
+    "ikon": "🌤️",
+    "tip": "gunesli"
   },
   "piyasa": {
     "usd": "51,42 TL",
     "eur": "54,89 TL",
     "gram": "6.030 TL",
-    "yarim": "20.008 TL",
-    "tam": "39.868 TL"
+    "yarim": "19.777 TL",
+    "tam": "39.555 TL"
   },
-  "soz": "İnsanlığın en kötü özelliği, olumlu bir şeyi hemen olumsuza çevirebilmesi.",
-  "yazar": "Selçuk Yöntem"
+  "soz": "Bir insanın bir ömür boyu seveceğini söylemek bir mumun ömür boyu yanacağını iddia etmekle aynı şeydir.",
+  "yazar": "Lev Nikolayeviç Tolstoy"
 }
