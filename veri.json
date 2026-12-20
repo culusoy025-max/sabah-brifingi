@@ -1,14 +1,14 @@
 {
-  "vakit": "Öğle Brifingi",
-  "saat": "14:23",
+  "vakit": "Akşam Brifingi",
+  "saat": "18:59",
   "tarih": "20 Aralık 2026, Pazar",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 15,
-    "his": 12,
+    "sicak": 12,
+    "his": 11,
     "min": 10,
-    "max": 16,
+    "max": 15,
     "yagis": 3,
     "durum": "Az Bulutlu",
     "ikon": "🌤️",
@@ -21,6 +21,6 @@
     "yarim": "19.777 TL",
     "tam": "39.555 TL"
   },
-  "soz": "İnsanı sadece bilim ve sanat yüceltebilir.",
-  "yazar": "Beethoven"
+  "soz": "Takma kafana, tek başına yola çıktıysan, kimse sana hesap soramaz, yanlış yolda yürüyorsun diyemez.",
+  "yazar": "John Fante"
 }
