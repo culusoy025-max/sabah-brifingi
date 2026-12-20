@@ -1,14 +1,14 @@
 {
-  "vakit": "Sabah Brifingi",
-  "saat": "07:28",
+  "vakit": "Öğle Brifingi",
+  "saat": "14:23",
   "tarih": "20 Aralık 2026, Pazar",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 10,
-    "his": 8,
+    "sicak": 15,
+    "his": 12,
     "min": 10,
-    "max": 15,
+    "max": 16,
     "yagis": 3,
     "durum": "Az Bulutlu",
     "ikon": "🌤️",
@@ -21,6 +21,6 @@
     "yarim": "19.777 TL",
     "tam": "39.555 TL"
   },
-  "soz": "Bir insanın bir ömür boyu seveceğini söylemek bir mumun ömür boyu yanacağını iddia etmekle aynı şeydir.",
-  "yazar": "Lev Nikolayeviç Tolstoy"
+  "soz": "İnsanı sadece bilim ve sanat yüceltebilir.",
+  "yazar": "Beethoven"
 }
