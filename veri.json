@@ -1,26 +1,26 @@
 {
-  "vakit": "Sabah Brifingi",
-  "saat": "07:48",
+  "vakit": "Öğle Brifingi",
+  "saat": "14:38",
   "tarih": "21 Aralık 2026, Pazartesi",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 11,
-    "his": 8,
-    "min": 10,
+    "sicak": 15,
+    "his": 12,
+    "min": 11,
     "max": 15,
     "yagis": 0,
-    "durum": "Kapalı",
-    "ikon": "☁️",
-    "tip": "bulutlu"
+    "durum": "Az Bulutlu",
+    "ikon": "🌤️",
+    "tip": "gunesli"
   },
   "piyasa": {
     "usd": "51,45 TL",
-    "eur": "55,02 TL",
-    "gram": "6.067 TL",
-    "yarim": "19.899 TL",
-    "tam": "39.799 TL"
+    "eur": "55,13 TL",
+    "gram": "6.030 TL",
+    "yarim": "19.916 TL",
+    "tam": "39.686 TL"
   },
-  "soz": "Fakirlik , insanın sözde dostlarını uzaklaştırır.",
-  "yazar": "Victor Hugo"
+  "soz": "Kitapların yakıldığı bir yerde, sonunda insanlar da yakılacaktır.",
+  "yazar": "Heinrich Heine"
 }
