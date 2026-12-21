@@ -1,26 +1,26 @@
 {
-  "vakit": "Akşam Brifingi",
-  "saat": "18:59",
-  "tarih": "20 Aralık 2026, Pazar",
+  "vakit": "Sabah Brifingi",
+  "saat": "07:48",
+  "tarih": "21 Aralık 2026, Pazartesi",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 12,
-    "his": 11,
+    "sicak": 11,
+    "his": 8,
     "min": 10,
     "max": 15,
-    "yagis": 3,
-    "durum": "Az Bulutlu",
-    "ikon": "🌤️",
-    "tip": "gunesli"
+    "yagis": 0,
+    "durum": "Kapalı",
+    "ikon": "☁️",
+    "tip": "bulutlu"
   },
   "piyasa": {
-    "usd": "51,42 TL",
-    "eur": "54,89 TL",
-    "gram": "6.030 TL",
-    "yarim": "19.777 TL",
-    "tam": "39.555 TL"
+    "usd": "51,45 TL",
+    "eur": "55,02 TL",
+    "gram": "6.067 TL",
+    "yarim": "19.899 TL",
+    "tam": "39.799 TL"
   },
-  "soz": "Takma kafana, tek başına yola çıktıysan, kimse sana hesap soramaz, yanlış yolda yürüyorsun diyemez.",
-  "yazar": "John Fante"
+  "soz": "Fakirlik , insanın sözde dostlarını uzaklaştırır.",
+  "yazar": "Victor Hugo"
 }
