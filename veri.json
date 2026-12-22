@@ -1,26 +1,26 @@
 {
-  "vakit": "Akşam Brifingi",
-  "saat": "19:13",
-  "tarih": "21 Aralık 2026, Pazartesi",
+  "vakit": "Sabah Brifingi",
+  "saat": "07:39",
+  "tarih": "22 Aralık 2026, Salı",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 13,
-    "his": 11,
+    "sicak": 11,
+    "his": 8,
     "min": 11,
-    "max": 16,
-    "yagis": 0,
-    "durum": "Az Bulutlu",
-    "ikon": "🌤️",
-    "tip": "gunesli"
+    "max": 13,
+    "yagis": 83,
+    "durum": "Hafif Yağmurlu",
+    "ikon": "🌧️",
+    "tip": "yagmurlu"
   },
   "piyasa": {
-    "usd": "51,44 TL",
-    "eur": "55,15 TL",
-    "gram": "6.003 TL",
-    "yarim": "19.887 TL",
-    "tam": "39.628 TL"
+    "usd": "51,47 TL",
+    "eur": "55,08 TL",
+    "gram": "6.052 TL",
+    "yarim": "19.851 TL",
+    "tam": "39.703 TL"
   },
-  "soz": "Ukrayna’nın toprak bütünlüğü ve egemenliğine yönelik bu yeni saldırı cevapsız kalmayacaktır.",
-  "yazar": "Karl Nehammer"
+  "soz": "Bütün renkler aynı hızla kirleniyordu, Birinciliği beyaza verdiler.",
+  "yazar": "Özdemir Asaf"
 }
