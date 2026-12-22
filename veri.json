@@ -1,26 +1,26 @@
 {
-  "vakit": "Sabah Brifingi",
-  "saat": "07:39",
+  "vakit": "Öğle Brifingi",
+  "saat": "14:33",
   "tarih": "22 Aralık 2026, Salı",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 11,
-    "his": 8,
-    "min": 11,
-    "max": 13,
+    "sicak": 14,
+    "his": 10,
+    "min": 10,
+    "max": 14,
     "yagis": 83,
-    "durum": "Hafif Yağmurlu",
-    "ikon": "🌧️",
-    "tip": "yagmurlu"
+    "durum": "Parçalı Bulutlu",
+    "ikon": "⛅",
+    "tip": "bulutlu"
   },
   "piyasa": {
     "usd": "51,47 TL",
-    "eur": "55,08 TL",
-    "gram": "6.052 TL",
-    "yarim": "19.851 TL",
-    "tam": "39.703 TL"
+    "eur": "55,09 TL",
+    "gram": "5.940 TL",
+    "yarim": "19.482 TL",
+    "tam": "38.964 TL"
   },
-  "soz": "Bütün renkler aynı hızla kirleniyordu, Birinciliği beyaza verdiler.",
-  "yazar": "Özdemir Asaf"
+  "soz": "Zâten inancımız olmasa, vâr olmanın anlamı anlamsızlıktan başka bir anlama gelir miydi?",
+  "yazar": "Sagopa Kajmer"
 }
