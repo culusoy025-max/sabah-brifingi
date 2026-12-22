@@ -1,26 +1,26 @@
 {
-  "vakit": "Öğle Brifingi",
-  "saat": "14:33",
+  "vakit": "Akşam Brifingi",
+  "saat": "19:17",
   "tarih": "22 Aralık 2026, Salı",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 14,
+    "sicak": 12,
     "his": 10,
     "min": 10,
     "max": 14,
     "yagis": 83,
-    "durum": "Parçalı Bulutlu",
-    "ikon": "⛅",
-    "tip": "bulutlu"
+    "durum": "Az Bulutlu",
+    "ikon": "🌤️",
+    "tip": "gunesli"
   },
   "piyasa": {
     "usd": "51,47 TL",
-    "eur": "55,09 TL",
-    "gram": "5.940 TL",
-    "yarim": "19.482 TL",
-    "tam": "38.964 TL"
+    "eur": "55,10 TL",
+    "gram": "5.959 TL",
+    "yarim": "19.814 TL",
+    "tam": "39.470 TL"
   },
-  "soz": "Zâten inancımız olmasa, vâr olmanın anlamı anlamsızlıktan başka bir anlama gelir miydi?",
-  "yazar": "Sagopa Kajmer"
+  "soz": "Hayat, küçücük şeylerden meydana gelen kocaman bir demettir.",
+  "yazar": "Oliver Wendell Holmes, Jr."
 }
