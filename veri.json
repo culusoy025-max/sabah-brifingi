@@ -1,12 +1,12 @@
 {
-  "vakit": "Öğle Brifingi",
-  "saat": "14:34",
+  "vakit": "Akşam Brifingi",
+  "saat": "19:14",
   "tarih": "23 Aralık 2026, Çarşamba",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 13,
-    "his": 12,
+    "sicak": 10,
+    "his": 10,
     "min": 8,
     "max": 13,
     "yagis": 20,
@@ -15,12 +15,12 @@
     "tip": "bulutlu"
   },
   "piyasa": {
-    "usd": "51,48 TL",
-    "eur": "55,08 TL",
-    "gram": "5.967 TL",
-    "yarim": "19.570 TL",
-    "tam": "39.140 TL"
+    "usd": "51,49 TL",
+    "eur": "55,10 TL",
+    "gram": "5.924 TL",
+    "yarim": "19.747 TL",
+    "tam": "39.349 TL"
   },
-  "soz": "Sabır acıdır ama meyvesi tatlıdır.",
-  "yazar": "Jean-Jacques Rousseau"
+  "soz": "Sıkıntılı günler birlik ve beraberlikle aşılabilir.El ele verince güzel günler çabuk gelir.",
+  "yazar": "Hacı Bektaş-ı Veli"
 }
