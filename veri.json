@@ -1,26 +1,26 @@
 {
-  "vakit": "Sabah Brifingi",
-  "saat": "07:40",
+  "vakit": "Öğle Brifingi",
+  "saat": "14:38",
   "tarih": "24 Aralık 2026, Perşembe",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 8,
-    "his": 6,
-    "min": 8,
+    "sicak": 12,
+    "his": 11,
+    "min": 7,
     "max": 12,
-    "yagis": 13,
+    "yagis": 5,
     "durum": "Kapalı",
     "ikon": "☁️",
     "tip": "bulutlu"
   },
   "piyasa": {
-    "usd": "51,65 TL",
-    "eur": "55,24 TL",
-    "gram": "6.040 TL",
-    "yarim": "19.812 TL",
-    "tam": "39.623 TL"
+    "usd": "51,58 TL",
+    "eur": "55,07 TL",
+    "gram": "5.943 TL",
+    "yarim": "19.493 TL",
+    "tam": "38.986 TL"
   },
-  "soz": "Yanlış düşünürseniz, yanlış hareket edersiniz; Temelde düşünürseniz, davranışınız düşüncenize uyacaktır.",
-  "yazar": "Annie Besant"
+  "soz": "Yaşamındaki sınırlar yalnızca senin belirlediklerindir.",
+  "yazar": "Epiktetos"
 }
