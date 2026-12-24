@@ -1,12 +1,12 @@
 {
-  "vakit": "Öğle Brifingi",
-  "saat": "14:38",
+  "vakit": "Akşam Brifingi",
+  "saat": "19:13",
   "tarih": "24 Aralık 2026, Perşembe",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 12,
-    "his": 11,
+    "sicak": 8,
+    "his": 6,
     "min": 7,
     "max": 12,
     "yagis": 5,
@@ -15,12 +15,12 @@
     "tip": "bulutlu"
   },
   "piyasa": {
-    "usd": "51,58 TL",
-    "eur": "55,07 TL",
-    "gram": "5.943 TL",
-    "yarim": "19.493 TL",
-    "tam": "38.986 TL"
+    "usd": "51,63 TL",
+    "eur": "55,31 TL",
+    "gram": "6.034 TL",
+    "yarim": "19.963 TL",
+    "tam": "39.780 TL"
   },
-  "soz": "Yaşamındaki sınırlar yalnızca senin belirlediklerindir.",
-  "yazar": "Epiktetos"
+  "soz": "Ben hayallerimi sürekli yazarım, gerçekleştiğinde de hemen yenilerini üretirim.",
+  "yazar": "Hayal"
 }
