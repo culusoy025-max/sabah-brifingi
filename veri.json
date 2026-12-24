@@ -1,26 +1,26 @@
 {
-  "vakit": "Akşam Brifingi",
-  "saat": "19:14",
-  "tarih": "23 Aralık 2026, Çarşamba",
+  "vakit": "Sabah Brifingi",
+  "saat": "07:40",
+  "tarih": "24 Aralık 2026, Perşembe",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 10,
-    "his": 10,
+    "sicak": 8,
+    "his": 6,
     "min": 8,
-    "max": 13,
-    "yagis": 20,
+    "max": 12,
+    "yagis": 13,
     "durum": "Kapalı",
     "ikon": "☁️",
     "tip": "bulutlu"
   },
   "piyasa": {
-    "usd": "51,49 TL",
-    "eur": "55,10 TL",
-    "gram": "5.924 TL",
-    "yarim": "19.747 TL",
-    "tam": "39.349 TL"
+    "usd": "51,65 TL",
+    "eur": "55,24 TL",
+    "gram": "6.040 TL",
+    "yarim": "19.812 TL",
+    "tam": "39.623 TL"
   },
-  "soz": "Sıkıntılı günler birlik ve beraberlikle aşılabilir.El ele verince güzel günler çabuk gelir.",
-  "yazar": "Hacı Bektaş-ı Veli"
+  "soz": "Yanlış düşünürseniz, yanlış hareket edersiniz; Temelde düşünürseniz, davranışınız düşüncenize uyacaktır.",
+  "yazar": "Annie Besant"
 }
