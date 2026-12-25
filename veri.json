@@ -1,13 +1,13 @@
 {
-  "vakit": "Öğle Brifingi",
-  "saat": "14:31",
+  "vakit": "Akşam Brifingi",
+  "saat": "19:04",
   "tarih": "25 Aralık 2026, Cuma",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 9,
-    "his": 6,
-    "min": 6,
+    "sicak": 7,
+    "his": 5,
+    "min": 5,
     "max": 9,
     "yagis": 100,
     "durum": "Kapalı",
@@ -16,11 +16,11 @@
   },
   "piyasa": {
     "usd": "51,62 TL",
-    "eur": "55,24 TL",
-    "gram": "6.041 TL",
-    "yarim": "19.813 TL",
-    "tam": "39.626 TL"
+    "eur": "55,30 TL",
+    "gram": "6.036 TL",
+    "yarim": "19.797 TL",
+    "tam": "39.595 TL"
   },
-  "soz": "Fikir en nihayetinde idrak ile değil, hissiyat ile belirlenmiş olur.",
-  "yazar": "Herbert Spencer"
+  "soz": "Bütün sanatlar, kazanma ve meydana getirmeden başka bir şey degildir.",
+  "yazar": "Platon"
 }
