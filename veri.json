@@ -1,26 +1,26 @@
 {
-  "vakit": "Sabah Brifingi",
-  "saat": "07:42",
+  "vakit": "Öğle Brifingi",
+  "saat": "14:31",
   "tarih": "25 Aralık 2026, Cuma",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 8,
-    "his": 4,
+    "sicak": 9,
+    "his": 6,
     "min": 6,
     "max": 9,
-    "yagis": 98,
-    "durum": "Hafif Yağmurlu",
-    "ikon": "🌧️",
-    "tip": "yagmurlu"
+    "yagis": 100,
+    "durum": "Kapalı",
+    "ikon": "☁️",
+    "tip": "bulutlu"
   },
   "piyasa": {
     "usd": "51,62 TL",
-    "eur": "55,30 TL",
-    "gram": "6.032 TL",
-    "yarim": "19.786 TL",
-    "tam": "39.571 TL"
+    "eur": "55,24 TL",
+    "gram": "6.041 TL",
+    "yarim": "19.813 TL",
+    "tam": "39.626 TL"
   },
-  "soz": "İyi bir gezginin amacı bir yere varmak değildir.",
-  "yazar": "Laozi"
+  "soz": "Fikir en nihayetinde idrak ile değil, hissiyat ile belirlenmiş olur.",
+  "yazar": "Herbert Spencer"
 }
