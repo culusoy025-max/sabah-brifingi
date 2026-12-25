@@ -1,26 +1,26 @@
 {
-  "vakit": "Akşam Brifingi",
-  "saat": "19:13",
-  "tarih": "24 Aralık 2026, Perşembe",
+  "vakit": "Sabah Brifingi",
+  "saat": "07:42",
+  "tarih": "25 Aralık 2026, Cuma",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
     "sicak": 8,
-    "his": 6,
-    "min": 7,
-    "max": 12,
-    "yagis": 5,
-    "durum": "Kapalı",
-    "ikon": "☁️",
-    "tip": "bulutlu"
+    "his": 4,
+    "min": 6,
+    "max": 9,
+    "yagis": 98,
+    "durum": "Hafif Yağmurlu",
+    "ikon": "🌧️",
+    "tip": "yagmurlu"
   },
   "piyasa": {
-    "usd": "51,63 TL",
-    "eur": "55,31 TL",
-    "gram": "6.034 TL",
-    "yarim": "19.963 TL",
-    "tam": "39.780 TL"
+    "usd": "51,62 TL",
+    "eur": "55,30 TL",
+    "gram": "6.032 TL",
+    "yarim": "19.786 TL",
+    "tam": "39.571 TL"
   },
-  "soz": "Ben hayallerimi sürekli yazarım, gerçekleştiğinde de hemen yenilerini üretirim.",
-  "yazar": "Hayal"
+  "soz": "İyi bir gezginin amacı bir yere varmak değildir.",
+  "yazar": "Laozi"
 }
