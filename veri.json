@@ -1,15 +1,15 @@
 {
-  "vakit": "Akşam Brifingi",
-  "saat": "19:04",
-  "tarih": "25 Aralık 2026, Cuma",
+  "vakit": "Sabah Brifingi",
+  "saat": "07:34",
+  "tarih": "26 Aralık 2026, Cumartesi",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
     "sicak": 7,
-    "his": 5,
-    "min": 5,
-    "max": 9,
-    "yagis": 100,
+    "his": 3,
+    "min": 6,
+    "max": 8,
+    "yagis": 18,
     "durum": "Kapalı",
     "ikon": "☁️",
     "tip": "bulutlu"
@@ -18,9 +18,9 @@
     "usd": "51,62 TL",
     "eur": "55,30 TL",
     "gram": "6.036 TL",
-    "yarim": "19.797 TL",
+    "yarim": "19.798 TL",
     "tam": "39.595 TL"
   },
-  "soz": "Bütün sanatlar, kazanma ve meydana getirmeden başka bir şey degildir.",
-  "yazar": "Platon"
+  "soz": "Gerçek hiçbir zaman şiddet tarafından çürütülemez.",
+  "yazar": "Erich Fromm"
 }
