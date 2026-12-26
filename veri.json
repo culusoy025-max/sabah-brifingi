@@ -1,18 +1,18 @@
 {
-  "vakit": "Öğle Brifingi",
-  "saat": "14:23",
+  "vakit": "Akşam Brifingi",
+  "saat": "18:57",
   "tarih": "26 Aralık 2026, Cumartesi",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 7,
+    "sicak": 6,
     "his": 3,
     "min": 6,
     "max": 7,
-    "yagis": 8,
-    "durum": "Kapalı",
-    "ikon": "☁️",
-    "tip": "bulutlu"
+    "yagis": 10,
+    "durum": "Hafif Yağmurlu",
+    "ikon": "🌧️",
+    "tip": "yagmurlu"
   },
   "piyasa": {
     "usd": "51,62 TL",
@@ -21,6 +21,6 @@
     "yarim": "19.798 TL",
     "tam": "39.595 TL"
   },
-  "soz": "İyi bir iş yapmak isteyen insan için hiçbir ayet libre değildir.",
-  "yazar": "Ezra Pound"
+  "soz": "Okumak gıdadır. Okuyan insanlık, bilen insanlıktır.",
+  "yazar": "Victor Hugo"
 }
