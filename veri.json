@@ -1,6 +1,6 @@
 {
-  "vakit": "Sabah Brifingi",
-  "saat": "07:34",
+  "vakit": "Öğle Brifingi",
+  "saat": "14:23",
   "tarih": "26 Aralık 2026, Cumartesi",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
@@ -8,8 +8,8 @@
     "sicak": 7,
     "his": 3,
     "min": 6,
-    "max": 8,
-    "yagis": 18,
+    "max": 7,
+    "yagis": 8,
     "durum": "Kapalı",
     "ikon": "☁️",
     "tip": "bulutlu"
@@ -21,6 +21,6 @@
     "yarim": "19.798 TL",
     "tam": "39.595 TL"
   },
-  "soz": "Gerçek hiçbir zaman şiddet tarafından çürütülemez.",
-  "yazar": "Erich Fromm"
+  "soz": "İyi bir iş yapmak isteyen insan için hiçbir ayet libre değildir.",
+  "yazar": "Ezra Pound"
 }
