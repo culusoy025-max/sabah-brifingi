@@ -1,26 +1,26 @@
 {
-  "vakit": "Öğle Brifingi",
-  "saat": "14:30",
+  "vakit": "Akşam Brifingi",
+  "saat": "18:58",
   "tarih": "27 Aralık 2026, Pazar",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 6,
-    "his": 1,
+    "sicak": 4,
+    "his": 0,
     "min": 4,
     "max": 6,
-    "yagis": 100,
-    "durum": "Kapalı",
-    "ikon": "☁️",
-    "tip": "bulutlu"
+    "yagis": 98,
+    "durum": "Hafif Yağmurlu",
+    "ikon": "🌧️",
+    "tip": "yagmurlu"
   },
   "piyasa": {
     "usd": "51,62 TL",
     "eur": "55,30 TL",
     "gram": "6.036 TL",
-    "yarim": "19.901 TL",
-    "tam": "39.675 TL"
+    "yarim": "19.798 TL",
+    "tam": "39.595 TL"
   },
-  "soz": "Bizler her ne bulduk ise, fakr sıfatı ile bulduk.",
-  "yazar": "Muhammed Bahauddin"
+  "soz": "Bir sözü söyleyeceğin zaman düşün! Eğer o sözü söylemediğin zaman mesul olacaksan söyle. Yoksa sus!",
+  "yazar": "Gazzâlî"
 }
