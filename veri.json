@@ -1,12 +1,12 @@
 {
-  "vakit": "Öğle Brifingi",
-  "saat": "14:39",
+  "vakit": "Akşam Brifingi",
+  "saat": "19:16",
   "tarih": "28 Aralık 2026, Pazartesi",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 6,
-    "his": 3,
+    "sicak": 4,
+    "his": 2,
     "min": 3,
     "max": 6,
     "yagis": 100,
@@ -15,12 +15,12 @@
     "tip": "bulutlu"
   },
   "piyasa": {
-    "usd": "51,66 TL",
-    "eur": "55,20 TL",
-    "gram": "5.978 TL",
-    "yarim": "19.608 TL",
-    "tam": "39.215 TL"
+    "usd": "51,65 TL",
+    "eur": "55,17 TL",
+    "gram": "5.968 TL",
+    "yarim": "19.574 TL",
+    "tam": "39.148 TL"
   },
-  "soz": "Halkın halk için halk tarafından ezilmesine demokrasi diyoruz.",
-  "yazar": "Oscar Wilde"
+  "soz": "Zaman, en bilge olandır; çünkü her şeyi aydınlatır.",
+  "yazar": "Thales"
 }
