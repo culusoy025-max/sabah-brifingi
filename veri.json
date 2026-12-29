@@ -1,26 +1,26 @@
 {
-  "vakit": "Akşam Brifingi",
-  "saat": "19:16",
-  "tarih": "28 Aralık 2026, Pazartesi",
+  "vakit": "Sabah Brifingi",
+  "saat": "08:41",
+  "tarih": "29 Aralık 2026, Salı",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 4,
-    "his": 2,
+    "sicak": 3,
+    "his": 1,
     "min": 3,
-    "max": 6,
-    "yagis": 100,
+    "max": 9,
+    "yagis": 98,
     "durum": "Kapalı",
     "ikon": "☁️",
     "tip": "bulutlu"
   },
   "piyasa": {
-    "usd": "51,65 TL",
-    "eur": "55,17 TL",
-    "gram": "5.968 TL",
-    "yarim": "19.574 TL",
-    "tam": "39.148 TL"
+    "usd": "51,69 TL",
+    "eur": "55,18 TL",
+    "gram": "5.990 TL",
+    "yarim": "19.832 TL",
+    "tam": "39.542 TL"
   },
-  "soz": "Zaman, en bilge olandır; çünkü her şeyi aydınlatır.",
-  "yazar": "Thales"
+  "soz": "Kasabadaki en iyi silahşör olduğunuzda, herkes sizle boy ölçüşmek ister.",
+  "yazar": "Elvis Presley"
 }
