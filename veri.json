@@ -1,26 +1,26 @@
 {
-  "vakit": "Akşam Brifingi",
-  "saat": "19:14",
-  "tarih": "29 Aralık 2026, Salı",
+  "vakit": "Sabah Brifingi",
+  "saat": "07:43",
+  "tarih": "30 Aralık 2026, Çarşamba",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 6,
-    "his": 4,
+    "sicak": 3,
+    "his": 1,
     "min": 3,
-    "max": 9,
-    "yagis": 98,
-    "durum": "Az Bulutlu",
-    "ikon": "🌤️",
+    "max": 10,
+    "yagis": 0,
+    "durum": "Açık ve Güneşli",
+    "ikon": "☀️",
     "tip": "gunesli"
   },
   "piyasa": {
-    "usd": "51,68 TL",
-    "eur": "55,11 TL",
-    "gram": "5.920 TL",
-    "yarim": "19.416 TL",
-    "tam": "38.832 TL"
+    "usd": "51,72 TL",
+    "eur": "55,10 TL",
+    "gram": "5.900 TL",
+    "yarim": "19.350 TL",
+    "tam": "38.701 TL"
   },
-  "soz": "İnsanlara anlattığım şeylerin, insanların işine geldiği gibi anladığını öğrendiğim günden beri; susuyorum.",
-  "yazar": "Tansel Doğan"
+  "soz": "Çok insan kafaları olmadığı için kafayı bozmuyor.",
+  "yazar": "Arthur Schopenhauer"
 }
