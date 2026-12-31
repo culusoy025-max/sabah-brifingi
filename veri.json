@@ -1,26 +1,26 @@
 {
-  "vakit": "Akşam Brifingi",
-  "saat": "20:52",
-  "tarih": "30 Aralık 2026, Çarşamba",
+  "vakit": "Sabah Brifingi",
+  "saat": "07:43",
+  "tarih": "31 Aralık 2026, Perşembe",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 6,
-    "his": 4,
-    "min": 2,
+    "sicak": 3,
+    "his": 0,
+    "min": 3,
     "max": 11,
     "yagis": 0,
-    "durum": "Kapalı",
-    "ikon": "☁️",
-    "tip": "bulutlu"
+    "durum": "Az Bulutlu",
+    "ikon": "🌤️",
+    "tip": "gunesli"
   },
   "piyasa": {
-    "usd": "51,71 TL",
-    "eur": "54,98 TL",
-    "gram": "5.845 TL",
-    "yarim": "19.361 TL",
-    "tam": "38.597 TL"
+    "usd": "51,85 TL",
+    "eur": "54,97 TL",
+    "gram": "5.957 TL",
+    "yarim": "19.537 TL",
+    "tam": "39.075 TL"
   },
-  "soz": "Düş kuran kişi hüzünlü olmaktan, tek başına olmaktan ve beklemekten mutluluk duyar..",
-  "yazar": "Gaston Bachelard"
+  "soz": "Önemli olan yargılamak değil; anlamaktır.",
+  "yazar": "Baruch Spinoza"
 }
