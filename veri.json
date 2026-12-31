@@ -1,12 +1,12 @@
 {
-  "vakit": "Öğle Brifingi",
-  "saat": "14:39",
+  "vakit": "Akşam Brifingi",
+  "saat": "19:13",
   "tarih": "31 Aralık 2026, Perşembe",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 11,
-    "his": 7,
+    "sicak": 7,
+    "his": 5,
     "min": 2,
     "max": 11,
     "yagis": 0,
@@ -15,12 +15,12 @@
     "tip": "bulutlu"
   },
   "piyasa": {
-    "usd": "51,74 TL",
-    "eur": "54,90 TL",
-    "gram": "5.927 TL",
-    "yarim": "19.439 TL",
-    "tam": "38.878 TL"
+    "usd": "51,84 TL",
+    "eur": "54,83 TL",
+    "gram": "5.953 TL",
+    "yarim": "19.744 TL",
+    "tam": "39.361 TL"
   },
-  "soz": "Böcek olmayı kabul edenler, ayaklar altında kalıp ezilmekten yakınmamalıdır.",
-  "yazar": "Kant"
+  "soz": "Hayatının gidişi, Muhammed’in sünnetinden sapmasın. Onu bırakma! Aklına ve hünerine az güven!",
+  "yazar": "Mevlânâ"
 }
