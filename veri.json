@@ -1,26 +1,26 @@
 {
-  "vakit": "Akşam Brifingi",
-  "saat": "19:13",
-  "tarih": "31 Aralık 2026, Perşembe",
+  "vakit": "Sabah Brifingi",
+  "saat": "07:47",
+  "tarih": "1 Ocak 2027, Cuma",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
     "sicak": 7,
-    "his": 5,
-    "min": 2,
-    "max": 11,
+    "his": 4,
+    "min": 6,
+    "max": 13,
     "yagis": 0,
-    "durum": "Parçalı Bulutlu",
-    "ikon": "⛅",
+    "durum": "Kapalı",
+    "ikon": "☁️",
     "tip": "bulutlu"
   },
   "piyasa": {
     "usd": "51,84 TL",
-    "eur": "54,83 TL",
-    "gram": "5.953 TL",
-    "yarim": "19.744 TL",
-    "tam": "39.361 TL"
+    "eur": "55,30 TL",
+    "gram": "5.964 TL",
+    "yarim": "19.801 TL",
+    "tam": "39.475 TL"
   },
-  "soz": "Hayatının gidişi, Muhammed’in sünnetinden sapmasın. Onu bırakma! Aklına ve hünerine az güven!",
-  "yazar": "Mevlânâ"
+  "soz": "Çürümüş bir şey var Danimarka Krallığı’nda.",
+  "yazar": "Hamlet"
 }
