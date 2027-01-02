@@ -1,17 +1,17 @@
 {
-  "vakit": "Akşam Brifingi",
-  "saat": "19:11",
-  "tarih": "1 Ocak 2027, Cuma",
+  "vakit": "Sabah Brifingi",
+  "saat": "07:35",
+  "tarih": "2 Ocak 2027, Cumartesi",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 11,
-    "his": 8,
-    "min": 6,
-    "max": 13,
-    "yagis": 0,
-    "durum": "Kapalı",
-    "ikon": "☁️",
+    "sicak": 10,
+    "his": 7,
+    "min": 10,
+    "max": 15,
+    "yagis": 5,
+    "durum": "Parçalı Bulutlu",
+    "ikon": "⛅",
     "tip": "bulutlu"
   },
   "piyasa": {
@@ -19,8 +19,8 @@
     "eur": "55,30 TL",
     "gram": "5.964 TL",
     "yarim": "19.562 TL",
-    "tam": "39.123 TL"
+    "tam": "39.124 TL"
   },
-  "soz": "İyi ahlak, insanlar arasında bir nezaket alışverişidir; bu alışverişte yer almayan değersizdir.",
-  "yazar": "Voltaire"
+  "soz": "Köpekler kendi kendilerine dövüşmezler, köpekleri insanlar dövüştürür.",
+  "yazar": "Melda Onur"
 }
