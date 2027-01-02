@@ -1,15 +1,15 @@
 {
-  "vakit": "Sabah Brifingi",
-  "saat": "07:35",
+  "vakit": "Öğle Brifingi",
+  "saat": "14:24",
   "tarih": "2 Ocak 2027, Cumartesi",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 10,
-    "his": 7,
+    "sicak": 15,
+    "his": 12,
     "min": 10,
     "max": 15,
-    "yagis": 5,
+    "yagis": 8,
     "durum": "Parçalı Bulutlu",
     "ikon": "⛅",
     "tip": "bulutlu"
@@ -21,6 +21,6 @@
     "yarim": "19.562 TL",
     "tam": "39.124 TL"
   },
-  "soz": "Köpekler kendi kendilerine dövüşmezler, köpekleri insanlar dövüştürür.",
-  "yazar": "Melda Onur"
+  "soz": "Önce dinle dostum, sonra çığlık atabilirsin.",
+  "yazar": "Aristofanes"
 }
