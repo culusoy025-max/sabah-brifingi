@@ -1,12 +1,12 @@
 {
-  "vakit": "Öğle Brifingi",
-  "saat": "14:24",
+  "vakit": "Akşam Brifingi",
+  "saat": "18:56",
   "tarih": "2 Ocak 2027, Cumartesi",
   "hava": {
     "baslik": "TEKİRDAĞ • ÇERKEZKÖY",
     "kisa": "Çerkezköy",
-    "sicak": 15,
-    "his": 12,
+    "sicak": 12,
+    "his": 11,
     "min": 10,
     "max": 15,
     "yagis": 8,
@@ -21,6 +21,6 @@
     "yarim": "19.562 TL",
     "tam": "39.124 TL"
   },
-  "soz": "Önce dinle dostum, sonra çığlık atabilirsin.",
-  "yazar": "Aristofanes"
+  "soz": "Milletin hayatı tehlikeyle karşı karşıya kalmadıkça savaş bir cinayettir.",
+  "yazar": "Mustafa Kemal Atatürk"
 }
